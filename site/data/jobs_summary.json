@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-02",
+ "generated": "2026-12-03",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3247,
-  "positions": 3619,
-  "permanent": 394,
-  "temporary": 384,
+  "postings": 3250,
+  "positions": 3625,
+  "permanent": 398,
+  "temporary": 386,
   "unknown_type": 2841,
-  "est_annual_cost": 179382340,
-  "with_pay": 1558
+  "est_annual_cost": 179699938,
+  "with_pay": 1562
  },
  "by_month": {
   "2024-01": {
@@ -98,8 +98,8 @@
    "permanent": 35,
    "temporary": 3,
    "unknown_type": 57,
-   "est_annual_cost": 3022441,
-   "with_pay": 33
+   "est_annual_cost": 3095550,
+   "with_pay": 34
   },
   "2025-01": {
    "postings": 68,
@@ -125,8 +125,8 @@
    "permanent": 12,
    "temporary": 4,
    "unknown_type": 146,
-   "est_annual_cost": 8967289,
-   "with_pay": 89
+   "est_annual_cost": 9040398,
+   "with_pay": 90
   },
   "2025-04": {
    "postings": 62,
@@ -291,13 +291,13 @@
    "with_pay": 79
   },
   "2026-12": {
-   "postings": 4,
-   "positions": 5,
-   "permanent": 4,
-   "temporary": 1,
+   "postings": 7,
+   "positions": 11,
+   "permanent": 8,
+   "temporary": 3,
    "unknown_type": 0,
-   "est_annual_cost": 212834,
-   "with_pay": 2
+   "est_annual_cost": 384214,
+   "with_pay": 4
   }
  },
  "by_category": {
@@ -307,8 +307,8 @@
    "permanent": 18,
    "temporary": 44,
    "unknown_type": 553,
-   "est_annual_cost": 31412054,
-   "with_pay": 310
+   "est_annual_cost": 31558272,
+   "with_pay": 312
   },
   "Apprentice/Student": {
    "postings": 486,
@@ -320,13 +320,13 @@
    "with_pay": 24
   },
   "Business/Customer Support": {
-   "postings": 389,
-   "positions": 427,
+   "postings": 390,
+   "positions": 428,
    "permanent": 42,
-   "temporary": 84,
+   "temporary": 85,
    "unknown_type": 301,
-   "est_annual_cost": 26141450,
-   "with_pay": 242
+   "est_annual_cost": 26214559,
+   "with_pay": 243
   },
   "Science/Technical": {
    "postings": 213,
@@ -356,13 +356,13 @@
    "with_pay": 68
   },
   "Leisure Services": {
-   "postings": 152,
-   "positions": 183,
+   "postings": 153,
+   "positions": 184,
    "permanent": 3,
-   "temporary": 60,
+   "temporary": 61,
    "unknown_type": 120,
-   "est_annual_cost": 6179805,
-   "with_pay": 83
+   "est_annual_cost": 6278076,
+   "with_pay": 84
   },
   "Labour/Operations Support": {
    "postings": 150,
@@ -383,9 +383,9 @@
    "with_pay": 44
   },
   "Trades": {
-   "postings": 107,
-   "positions": 112,
-   "permanent": 12,
+   "postings": 108,
+   "positions": 116,
+   "permanent": 16,
    "temporary": 5,
    "unknown_type": 95,
    "est_annual_cost": 5165759,
@@ -606,8 +606,8 @@
    "permanent": 1,
    "temporary": 0,
    "unknown_type": 2841,
-   "est_annual_cost": 115042586,
-   "with_pay": 1173
+   "est_annual_cost": 115188804,
+   "with_pay": 1175
   },
   "Calgary Police Service": {
    "postings": 36,
@@ -619,13 +619,13 @@
    "with_pay": 31
   },
   "Recreation and Social Programs": {
-   "postings": 34,
-   "positions": 65,
+   "postings": 35,
+   "positions": 66,
    "permanent": 4,
-   "temporary": 61,
+   "temporary": 62,
    "unknown_type": 0,
-   "est_annual_cost": 3178467,
-   "with_pay": 34
+   "est_annual_cost": 3251576,
+   "with_pay": 35
   },
   "Water Services": {
    "postings": 34,
@@ -762,6 +762,15 @@
    "est_annual_cost": 824183,
    "with_pay": 7
   },
+  "Fleet and Inventory": {
+   "postings": 7,
+   "positions": 13,
+   "permanent": 5,
+   "temporary": 8,
+   "unknown_type": 0,
+   "est_annual_cost": 914866,
+   "with_pay": 6
+  },
   "Community Strategies": {
    "postings": 7,
    "positions": 10,
@@ -779,15 +788,6 @@
    "unknown_type": 0,
    "est_annual_cost": 2157970,
    "with_pay": 7
-  },
-  "Fleet and Inventory": {
-   "postings": 6,
-   "positions": 9,
-   "permanent": 1,
-   "temporary": 8,
-   "unknown_type": 0,
-   "est_annual_cost": 914866,
-   "with_pay": 6
   },
   "Calgary Fire Department": {
    "postings": 6,
@@ -861,6 +861,15 @@
    "est_annual_cost": 430444,
    "with_pay": 4
   },
+  "Partnerships": {
+   "postings": 3,
+   "positions": 4,
+   "permanent": 0,
+   "temporary": 4,
+   "unknown_type": 0,
+   "est_annual_cost": 393084,
+   "with_pay": 3
+  },
   "Development, Business and Building Services": {
    "postings": 3,
    "positions": 6,
@@ -923,15 +932,6 @@
    "unknown_type": 0,
    "est_annual_cost": 244999,
    "with_pay": 3
-  },
-  "Partnerships": {
-   "postings": 2,
-   "positions": 3,
-   "permanent": 0,
-   "temporary": 3,
-   "unknown_type": 0,
-   "est_annual_cost": 294813,
-   "with_pay": 2
   },
   "Marketing & Communications": {
    "postings": 2,

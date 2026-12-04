@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3250,
-  "positions": 3625,
+  "postings": 3251,
+  "positions": 3628,
   "permanent": 398,
-  "temporary": 386,
+  "temporary": 389,
   "unknown_type": 2841,
-  "est_annual_cost": 179699938,
-  "with_pay": 1562
+  "est_annual_cost": 180082709,
+  "with_pay": 1565
  },
  "by_month": {
   "2024-01": {
@@ -17,8 +17,8 @@
    "permanent": 0,
    "temporary": 0,
    "unknown_type": 73,
-   "est_annual_cost": 3812923,
-   "with_pay": 40
+   "est_annual_cost": 3889477,
+   "with_pay": 41
   },
   "2024-02": {
    "postings": 277,
@@ -116,8 +116,8 @@
    "permanent": 5,
    "temporary": 50,
    "unknown_type": 217,
-   "est_annual_cost": 6464388,
-   "with_pay": 55
+   "est_annual_cost": 6540942,
+   "with_pay": 56
   },
   "2025-03": {
    "postings": 158,
@@ -291,13 +291,13 @@
    "with_pay": 79
   },
   "2026-12": {
-   "postings": 7,
-   "positions": 11,
+   "postings": 8,
+   "positions": 14,
    "permanent": 8,
-   "temporary": 3,
+   "temporary": 6,
    "unknown_type": 0,
-   "est_annual_cost": 384214,
-   "with_pay": 4
+   "est_annual_cost": 613877,
+   "with_pay": 5
   }
  },
  "by_category": {
@@ -329,13 +329,13 @@
    "with_pay": 243
   },
   "Science/Technical": {
-   "postings": 213,
-   "positions": 228,
+   "postings": 214,
+   "positions": 231,
    "permanent": 17,
-   "temporary": 25,
+   "temporary": 28,
    "unknown_type": 186,
-   "est_annual_cost": 15583005,
-   "with_pay": 148
+   "est_annual_cost": 15965776,
+   "with_pay": 151
   },
   "Information Technology": {
    "postings": 170,
@@ -606,8 +606,8 @@
    "permanent": 1,
    "temporary": 0,
    "unknown_type": 2841,
-   "est_annual_cost": 115188804,
-   "with_pay": 1175
+   "est_annual_cost": 115341912,
+   "with_pay": 1177
   },
   "Calgary Police Service": {
    "postings": 36,
@@ -618,6 +618,15 @@
    "est_annual_cost": 4624680,
    "with_pay": 31
   },
+  "Water Services": {
+   "postings": 35,
+   "positions": 124,
+   "permanent": 51,
+   "temporary": 73,
+   "unknown_type": 0,
+   "est_annual_cost": 10217126,
+   "with_pay": 35
+  },
   "Recreation and Social Programs": {
    "postings": 35,
    "positions": 66,
@@ -626,15 +635,6 @@
    "unknown_type": 0,
    "est_annual_cost": 3251576,
    "with_pay": 35
-  },
-  "Water Services": {
-   "postings": 34,
-   "positions": 121,
-   "permanent": 51,
-   "temporary": 70,
-   "unknown_type": 0,
-   "est_annual_cost": 9987463,
-   "with_pay": 34
   },
   "Calgary Transit": {
    "postings": 22,

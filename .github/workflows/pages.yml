@@ -8,31 +8,97 @@ on:
     workflows: ["Collect Calgary data", "Backfill jobs from the Internet Archive"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      retry:
+        description: "Set by the workflow itself when it tries again after a failed deploy"
+        default: ""
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# One publish at a time. A newer run waits for the one in progress instead of
+# cancelling it partway through a deploy; GitHub keeps only the newest waiting
+# run, so the site always ends up with the latest data.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     # Also after a collection run with a failed source: the other sources' data is still committed.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+          fetch-depth: 50 # history for check_site.py to find a last good data file
+      # Every page and data file must be there and readable. A broken data file is
+      # swapped for its last good copy; if the site still isn't whole, nothing is
+      # deployed and the live site keeps its last good version.
+      - name: Check the site is whole
+        run: python3 scripts/check_site.py
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
-      - id: deployment
-        uses: actions/deploy-pages@v4
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read # to see this run's uploaded site
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}
+    steps:
+      # The deploy failures of Nov 24 - Dec 4, 2026 were all "No artifacts named
+      # github-pages were found" seconds after the upload had succeeded: GitHub's
+      # list of a run's files sometimes lags behind. So wait until the site shows
+      # up in that list, then deploy, and try twice more if it still fails.
+      - name: Wait for the uploaded site to be listed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 20); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=github-pages" --jq '.total_count' || echo 0)
+            if [ "${n:-0}" -gt 0 ]; then echo "Site listed after $(( (i - 1) * 15 ))s"; exit 0; fi
+            sleep 15
+          done
+          echo "::warning::The uploaded site is still not listed after 5 minutes; trying to deploy anyway"
+      - id: deploy1
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Wait before trying again
+        if: steps.deploy1.outcome == 'failure'
+        run: echo "::warning::Deploy failed; trying again in 1 minute" && sleep 60
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Wait before the last try
+        if: steps.deploy2.outcome == 'failure'
+        run: echo "::warning::Deploy failed again; last try in 3 minutes" && sleep 180
+      - id: deploy3
+        if: steps.deploy2.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+
+  # If all three tries failed, start one fresh publish run 10 minutes later.
+  # Only once: a run started this way doesn't start another. Until a deploy
+  # works, the live site keeps its last good version.
+  retry-later:
+    needs: deploy
+    if: failure() && needs.deploy.result == 'failure' && github.event.inputs.retry == ''
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Start a fresh publish run in 10 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 600
+          gh workflow run pages.yml --repo "${{ github.repository }}" --ref main -f retry=yes
+          echo "::warning::Deploy failed three times; started a fresh publish run. The live site keeps its last good version meanwhile."

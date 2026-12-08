@@ -2,13 +2,13 @@
  "generated": "2026-12-08",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3255,
-  "positions": 3633,
+  "postings": 3256,
+  "positions": 3634,
   "permanent": 400,
-  "temporary": 392,
+  "temporary": 393,
   "unknown_type": 2841,
-  "est_annual_cost": 180418316,
-  "with_pay": 1568
+  "est_annual_cost": 180511891,
+  "with_pay": 1569
  },
  "by_month": {
   "2024-01": {
@@ -291,13 +291,13 @@
    "with_pay": 79
   },
   "2026-12": {
-   "postings": 12,
-   "positions": 19,
+   "postings": 13,
+   "positions": 20,
    "permanent": 10,
-   "temporary": 9,
+   "temporary": 10,
    "unknown_type": 0,
-   "est_annual_cost": 949484,
-   "with_pay": 8
+   "est_annual_cost": 1043059,
+   "with_pay": 9
   }
  },
  "by_category": {
@@ -320,13 +320,13 @@
    "with_pay": 24
   },
   "Business/Customer Support": {
-   "postings": 391,
-   "positions": 429,
+   "postings": 392,
+   "positions": 430,
    "permanent": 43,
-   "temporary": 85,
+   "temporary": 86,
    "unknown_type": 301,
-   "est_annual_cost": 26287668,
-   "with_pay": 244
+   "est_annual_cost": 26381243,
+   "with_pay": 245
   },
   "Science/Technical": {
    "postings": 215,
@@ -672,6 +672,15 @@
    "est_annual_cost": 2369610,
    "with_pay": 15
   },
+  "Calgary Housing": {
+   "postings": 14,
+   "positions": 16,
+   "permanent": 6,
+   "temporary": 10,
+   "unknown_type": 0,
+   "est_annual_cost": 1469919,
+   "with_pay": 13
+  },
   "Finance": {
    "postings": 13,
    "positions": 16,
@@ -680,15 +689,6 @@
    "unknown_type": 0,
    "est_annual_cost": 1742503,
    "with_pay": 13
-  },
-  "Calgary Housing": {
-   "postings": 13,
-   "positions": 15,
-   "permanent": 6,
-   "temporary": 9,
-   "unknown_type": 0,
-   "est_annual_cost": 1376344,
-   "with_pay": 12
   },
   "Public Spaces Delivery": {
    "postings": 11,

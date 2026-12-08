@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3251,
-  "positions": 3628,
-  "permanent": 398,
-  "temporary": 389,
+  "postings": 3255,
+  "positions": 3633,
+  "permanent": 400,
+  "temporary": 392,
   "unknown_type": 2841,
-  "est_annual_cost": 180082709,
-  "with_pay": 1565
+  "est_annual_cost": 180418316,
+  "with_pay": 1568
  },
  "by_month": {
   "2024-01": {
@@ -291,13 +291,13 @@
    "with_pay": 79
   },
   "2026-12": {
-   "postings": 8,
-   "positions": 14,
-   "permanent": 8,
-   "temporary": 6,
+   "postings": 12,
+   "positions": 19,
+   "permanent": 10,
+   "temporary": 9,
    "unknown_type": 0,
-   "est_annual_cost": 613877,
-   "with_pay": 5
+   "est_annual_cost": 949484,
+   "with_pay": 8
   }
  },
  "by_category": {
@@ -320,22 +320,22 @@
    "with_pay": 24
   },
   "Business/Customer Support": {
-   "postings": 390,
-   "positions": 428,
-   "permanent": 42,
+   "postings": 391,
+   "positions": 429,
+   "permanent": 43,
    "temporary": 85,
    "unknown_type": 301,
-   "est_annual_cost": 26214559,
-   "with_pay": 243
+   "est_annual_cost": 26287668,
+   "with_pay": 244
   },
   "Science/Technical": {
-   "postings": 214,
-   "positions": 231,
+   "postings": 215,
+   "positions": 232,
    "permanent": 17,
-   "temporary": 28,
+   "temporary": 29,
    "unknown_type": 186,
-   "est_annual_cost": 15965776,
-   "with_pay": 151
+   "est_annual_cost": 16048713,
+   "with_pay": 152
   },
   "Information Technology": {
    "postings": 170,
@@ -437,13 +437,13 @@
    "with_pay": 36
   },
   "General Management": {
-   "postings": 58,
-   "positions": 58,
-   "permanent": 11,
+   "postings": 59,
+   "positions": 59,
+   "permanent": 12,
    "temporary": 3,
    "unknown_type": 44,
-   "est_annual_cost": 5233354,
-   "with_pay": 38
+   "est_annual_cost": 5412915,
+   "with_pay": 39
   },
   "Social Science/Services": {
    "postings": 56,
@@ -473,10 +473,10 @@
    "with_pay": 31
   },
   "Legal": {
-   "postings": 33,
-   "positions": 37,
+   "postings": 34,
+   "positions": 39,
    "permanent": 11,
-   "temporary": 1,
+   "temporary": 3,
    "unknown_type": 25,
    "est_annual_cost": 1233367,
    "with_pay": 6
@@ -610,13 +610,13 @@
    "with_pay": 1177
   },
   "Calgary Police Service": {
-   "postings": 36,
-   "positions": 56,
-   "permanent": 29,
+   "postings": 37,
+   "positions": 57,
+   "permanent": 30,
    "temporary": 27,
    "unknown_type": 0,
-   "est_annual_cost": 4624680,
-   "with_pay": 31
+   "est_annual_cost": 4804241,
+   "with_pay": 32
   },
   "Water Services": {
    "postings": 35,
@@ -699,6 +699,15 @@
    "est_annual_cost": 1263027,
    "with_pay": 11
   },
+  "Occupational Health & Safety": {
+   "postings": 10,
+   "positions": 19,
+   "permanent": 7,
+   "temporary": 12,
+   "unknown_type": 0,
+   "est_annual_cost": 1987580,
+   "with_pay": 10
+  },
   "Parks & Open Spaces": {
    "postings": 10,
    "positions": 15,
@@ -725,15 +734,6 @@
    "unknown_type": 0,
    "est_annual_cost": 2650220,
    "with_pay": 10
-  },
-  "Occupational Health & Safety": {
-   "postings": 9,
-   "positions": 18,
-   "permanent": 6,
-   "temporary": 12,
-   "unknown_type": 0,
-   "est_annual_cost": 1914471,
-   "with_pay": 9
   },
   "Climate and Environment": {
    "postings": 9,
@@ -789,6 +789,15 @@
    "est_annual_cost": 2157970,
    "with_pay": 7
   },
+  "Law": {
+   "postings": 6,
+   "positions": 8,
+   "permanent": 5,
+   "temporary": 3,
+   "unknown_type": 0,
+   "est_annual_cost": 77869,
+   "with_pay": 1
+  },
   "Calgary Fire Department": {
    "postings": 6,
    "positions": 9,
@@ -816,14 +825,14 @@
    "est_annual_cost": 1187209,
    "with_pay": 6
   },
-  "Law": {
+  "Corporate Security": {
    "postings": 5,
-   "positions": 6,
-   "permanent": 5,
+   "positions": 5,
+   "permanent": 4,
    "temporary": 1,
    "unknown_type": 0,
-   "est_annual_cost": 77869,
-   "with_pay": 1
+   "est_annual_cost": 513381,
+   "with_pay": 5
   },
   "Facilities": {
    "postings": 5,
@@ -850,15 +859,6 @@
    "temporary": 0,
    "unknown_type": 0,
    "est_annual_cost": 523650,
-   "with_pay": 4
-  },
-  "Corporate Security": {
-   "postings": 4,
-   "positions": 4,
-   "permanent": 4,
-   "temporary": 0,
-   "unknown_type": 0,
-   "est_annual_cost": 430444,
    "with_pay": 4
   },
   "Partnerships": {

@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 PAGES = ["index.html", "jobs.html", "budget.html", "votes.html", "grants.html", "staff.html", "sources.html"]
-DATA = ["jobs_summary.json", "postings.json", "budget.json", "votes.json", "grants.json", "workforce.json", "status.json"]
+DATA = ["jobs_summary.json", "postings.json", "budget.json", "votes.json", "grants.json", "workforce.json", "status.json", "news.json"]
 LOOK_BACK = 50  # commits
 
 

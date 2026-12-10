@@ -56,6 +56,9 @@ jobs:
       - name: City staff and payroll (annual reports and budget)
         if: ${{ !cancelled() }}
         run: python scripts/run_source.py workforce "City staff and payroll" --keep data/workforce -- python collectors/workforce.py
+      - name: City Hall news headlines (LiveWire Calgary, The Sprawl)
+        if: ${{ !cancelled() }}
+        run: python scripts/run_source.py news "City Hall news headlines" --keep data/news -- python collectors/news.py
       - name: Build jobs data
         if: ${{ !cancelled() }}
         run: python scripts/build_jobs_summary.py
@@ -68,6 +71,9 @@ jobs:
       - name: Build grants data
         if: ${{ !cancelled() }}
         run: python scripts/build_grants.py
+      - name: Build news headlines
+        if: ${{ !cancelled() }}
+        run: python scripts/build_news.py
       - name: Build staff data
         if: ${{ !cancelled() }}
         run: python scripts/build_workforce.py

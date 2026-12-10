@@ -39,6 +39,14 @@
   "last_run": "2026-12-10",
   "title": "City job postings"
  },
+ "news": {
+  "failing_since": null,
+  "fails_in_row": 0,
+  "last_error": "",
+  "last_ok": "2026-12-10",
+  "last_run": "2026-12-10",
+  "title": "City Hall news headlines"
+ },
  "votes": {
   "failing_since": null,
   "fails_in_row": 0,

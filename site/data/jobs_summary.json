@@ -2,13 +2,13 @@
  "generated": "2026-12-10",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3266,
-  "positions": 3653,
-  "permanent": 414,
+  "postings": 3267,
+  "positions": 3654,
+  "permanent": 415,
   "temporary": 398,
   "unknown_type": 2841,
-  "est_annual_cost": 182352812,
-  "with_pay": 1580
+  "est_annual_cost": 182612972,
+  "with_pay": 1582
  },
  "by_month": {
   "2024-01": {
@@ -62,8 +62,8 @@
    "permanent": 0,
    "temporary": 0,
    "unknown_type": 94,
-   "est_annual_cost": 4075243,
-   "with_pay": 44
+   "est_annual_cost": 4205323,
+   "with_pay": 45
   },
   "2024-09": {
    "postings": 99,
@@ -291,13 +291,13 @@
    "with_pay": 79
   },
   "2026-12": {
-   "postings": 23,
-   "positions": 39,
-   "permanent": 24,
+   "postings": 24,
+   "positions": 40,
+   "permanent": 25,
    "temporary": 15,
    "unknown_type": 0,
-   "est_annual_cost": 2651409,
-   "with_pay": 18
+   "est_annual_cost": 2781489,
+   "with_pay": 19
   }
  },
  "by_category": {
@@ -427,6 +427,15 @@
    "est_annual_cost": 6293036,
    "with_pay": 50
   },
+  "Public Sfty/Regltry/Enforcmt": {
+   "postings": 61,
+   "positions": 159,
+   "permanent": 107,
+   "temporary": 5,
+   "unknown_type": 47,
+   "est_annual_cost": 8026606,
+   "with_pay": 38
+  },
   "General Management": {
    "postings": 60,
    "positions": 60,
@@ -435,15 +444,6 @@
    "unknown_type": 44,
    "est_annual_cost": 5542995,
    "with_pay": 40
-  },
-  "Public Sfty/Regltry/Enforcmt": {
-   "postings": 60,
-   "positions": 158,
-   "permanent": 106,
-   "temporary": 5,
-   "unknown_type": 47,
-   "est_annual_cost": 7766446,
-   "with_pay": 36
   },
   "Social Science/Services": {
    "postings": 56,
@@ -606,8 +606,8 @@
    "permanent": 1,
    "temporary": 0,
    "unknown_type": 2841,
-   "est_annual_cost": 115574483,
-   "with_pay": 1179
+   "est_annual_cost": 115704563,
+   "with_pay": 1180
   },
   "Calgary Police Service": {
    "postings": 37,
@@ -744,6 +744,15 @@
    "est_annual_cost": 1158346,
    "with_pay": 9
   },
+  "Fleet and Inventory": {
+   "postings": 8,
+   "positions": 14,
+   "permanent": 6,
+   "temporary": 8,
+   "unknown_type": 0,
+   "est_annual_cost": 1044946,
+   "with_pay": 7
+  },
   "Emergency Management & Community Safety": {
    "postings": 8,
    "positions": 65,
@@ -779,15 +788,6 @@
    "unknown_type": 0,
    "est_annual_cost": 969700,
    "with_pay": 7
-  },
-  "Fleet and Inventory": {
-   "postings": 7,
-   "positions": 13,
-   "permanent": 5,
-   "temporary": 8,
-   "unknown_type": 0,
-   "est_annual_cost": 914866,
-   "with_pay": 6
   },
   "Community Strategies": {
    "postings": 7,

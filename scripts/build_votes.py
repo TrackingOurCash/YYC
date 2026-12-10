@@ -296,6 +296,9 @@ def main() -> None:
         "city_latest": city_latest,
         "fields": ["date", "meeting_type", "carried", "mentions_money", "largest_amount", "resolution", "yes", "no", "absent", "adds_spending", "minutes_url", "minutes_kind"],
         "check": check,
+        # Meetings held whose minutes aren't posted yet, so their votes are still to come.
+        "awaiting": [[a["date"], a["meeting_type"], a["url"]] for a in read("awaiting_minutes.csv")
+                     if (a["date"], a["meeting_type"]) not in {(m["date"], m["meeting_type"]) for m in motions}],
         "voters": voters,
         "meeting_types": types,
         "motions": out,

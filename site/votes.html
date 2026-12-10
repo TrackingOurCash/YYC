@@ -14,6 +14,7 @@
     <div class="crumb"><a href="https://trackingourcash.github.io/">Tracking Our Cash</a> / Calgary</div>
     <h1>Calgary council votes</h1>
     <p>Every recorded council and committee vote since electronic voting began in October 2020, from the City's <a href="https://data.calgary.ca/d/ruq3-99hx">Council and Committee Votes</a> data, plus this term's public hearings and committees from the published minutes. <span id="lag"></span></p>
+    <p id="awaiting" hidden></p>
     <nav class="tabs" aria-label="Sections">
       <a href="./">Overview</a><a href="jobs.html">City jobs</a><a href="staff.html">City staff</a><a href="budget.html">Budget</a><a href="grants.html">Grants</a><a href="votes.html" aria-current="page">Council votes</a>
     </nav>
@@ -454,6 +455,19 @@
         $("lag").textContent += ck.missing
           ? ` We also check the City's data against the minutes of every meeting this term: ${num(ck.missing)} of ${num(ck.minutes_votes)} recorded votes were missing from it, so they're added from the minutes and marked “Missing from City data”.`
           : ` We also check the City's data against the minutes of every meeting this term, and all ${num(ck.minutes_votes)} recorded votes are in it.`;
+      }
+      // Meetings already held whose minutes the City hasn't posted yet: their
+      // votes are added automatically on the first daily run after they are.
+      const waiting = data.awaiting || [];
+      if (waiting.length) {
+        const p = $("awaiting");
+        p.append(`Not in yet: ${waiting.length === 1 ? "this meeting was" : `these ${waiting.length} meetings were`} held, but the City hasn't posted ${waiting.length === 1 ? "its" : "their"} minutes, so ${waiting.length === 1 ? "its" : "their"} votes will be added automatically once it does: `);
+        waiting.forEach(([date, type, url], i) => {
+          const a = document.createElement("a");
+          a.href = url; a.textContent = `${type}, ${dayName(date)}`;
+          p.append(a, i < waiting.length - 1 ? "; " : ".");
+        });
+        p.hidden = false;
       }
       const bind = (id, key, evt = "change") => $(id).addEventListener(evt, (e) => { state[key] = e.target.value; state.shown = 100; render(); });
       bind("f-term", "term"); bind("f-meeting", "meeting"); bind("f-money", "money"); bind("f-q", "q", "input"); bind("f-their", "their");

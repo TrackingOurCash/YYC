@@ -6,6 +6,7 @@
   const box = document.getElementById("city-hall-news");
   if (!box) return;
   const { el, dayName } = YYC;
+  const perSource = +box.dataset.items || 4; // headlines shown per source
   const SOURCES = [
     { key: "livewire", name: "LiveWire Calgary", url: "https://livewirecalgary.com/", about: "Independent Calgary news site with daily City Hall coverage." },
     { key: "sprawl", name: "The Sprawl and Sprawlcast", url: "https://www.sprawlcalgary.com/sprawlcast", about: "Calgary's in-depth municipal journalism and podcast, including a council vote tracker." },
@@ -21,12 +22,12 @@
     c.append(h, el("p", { className: "sub" }, src.about));
     if (items && items.length) {
       const ul = el("ul", { className: "news-items" });
-      for (const it of items.slice(0, 4)) {
+      for (const it of items.slice(0, perSource)) {
         const li = el("li");
         li.append(open(el("a", { href: it.url }, it.title)));
         const meta = [it.kind && it.kind !== "Story" ? it.kind : "", it.date ? dayName(it.date) : ""].filter(Boolean).join(" · ");
         if (meta) li.append(el("span", { className: "news-meta" }, meta));
-        if (it.summary) li.append(el("span", { className: "news-sum" }, it.summary));
+        if (it.summary && perSource > 2) li.append(el("span", { className: "news-sum" }, it.summary));
         ul.append(li);
       }
       c.append(ul);
@@ -41,7 +42,7 @@
     const sources = (data && data.sources) || {};
     const grid = el("div", { className: "news-grid" });
     for (const s of SOURCES) grid.append(card(s, s.key ? sources[s.key] : null));
-    box.replaceChildren(el("h2", {}, "City Hall news"),
+    box.replaceChildren(el("h2", {}, "Watching City Hall"),
       el("p", { className: "sub" }, "Reporters who cover Calgary City Hall day to day, often before the City posts its own records." +
         (data && data.read_on ? ` Headlines as of ${dayName(data.read_on)}.` : "")),
       grid);

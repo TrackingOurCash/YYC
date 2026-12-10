@@ -13,12 +13,13 @@
   <header>
     <div class="crumb"><a href="https://trackingourcash.github.io/">Tracking Our Cash</a> / Calgary</div>
     <h1>Calgary council votes</h1>
-    <p>Every recorded council and committee vote since electronic voting began in October 2020, from the City's <a href="https://data.calgary.ca/d/ruq3-99hx">Council and Committee Votes</a> data, plus this term's public hearings and committees from the published minutes. <span id="lag"></span></p>
-    <p id="awaiting" hidden></p>
+    <p class="brief">How each member voted on every recorded council and committee motion since October 2020. Latest vote: <span id="latest-top">–</span>. <a href="#how">How this is collected ↓</a></p>
     <nav class="tabs" aria-label="Sections">
       <a href="./">Overview</a><a href="jobs.html">City jobs</a><a href="staff.html">City staff</a><a href="budget.html">Budget</a><a href="grants.html">Grants</a><a href="votes.html" aria-current="page">Council votes</a>
     </nav>
   </header>
+
+  <section class="card compact" id="city-hall-news" data-items="2" aria-label="City Hall news"></section>
 
   <div class="filters" role="group" aria-label="Filters">
     <label>Council term
@@ -115,9 +116,10 @@
     <button class="load-more" id="more" hidden>Show 100 more</button>
   </section>
 
-  <section class="card" id="city-hall-news" aria-label="City Hall news"></section>
-
   <footer>
+    <p id="how"><strong>Where the votes come from</strong></p>
+    <p>Every recorded council and committee vote since electronic voting began in October 2020, from the City's <a href="https://data.calgary.ca/d/ruq3-99hx">Council and Committee Votes</a> data, plus this term's public hearings and committees from the published minutes. <span id="lag"></span></p>
+    <p id="awaiting" hidden></p>
     <p><strong>How the numbers work</strong></p>
     <ul>
       <li>"Adds spending" marks motions that approve new or extra money: allocating, approving, drawing or investing a dollar amount, a budget increase, new one-time or ongoing funding, approving a budget or budget adjustments, or an amendment that raises an amount. Motions only asking for a report, referring money to a later budget, cutting or moving money already approved, borrowing, or putting money into a reserve aren't counted. The words that matched show when you hover the label. It's read from the motion's wording, so it misses some spending motions rather than count ones that aren't.</li>
@@ -446,6 +448,7 @@
       }));
       const latest = motions.reduce((m, x) => (x.date > m ? x.date : m), "");
       $("latest").textContent = dayName(latest);
+      $("latest-top").textContent = dayName(latest) + (motions.some((m) => m.date === latest && m.minutesKind === "news") ? " (unofficial, from news reports)" : "");
       // The City publishes votes about monthly, so say how current its data is
       // and which later meetings were filled in from their minutes.
       const cityLatest = data.city_latest || latest;

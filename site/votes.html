@@ -13,11 +13,13 @@
   <header>
     <div class="crumb"><a href="https://trackingourcash.github.io/">Tracking Our Cash</a> / Calgary</div>
     <h1>Calgary council votes</h1>
-    <p>Every recorded council and committee vote since electronic voting began in October 2020, from the City's <a href="https://data.calgary.ca/d/ruq3-99hx">Council and Committee Votes</a> data, plus this term's public hearings and committees from the published minutes. <span id="lag"></span></p>
+    <p class="brief">How each member voted on every recorded council and committee motion since October 2020. Latest vote: <span id="latest-top">–</span>. <a href="#how">How this is collected ↓</a></p>
     <nav class="tabs" aria-label="Sections">
       <a href="./">Overview</a><a href="jobs.html">City jobs</a><a href="staff.html">City staff</a><a href="budget.html">Budget</a><a href="grants.html">Grants</a><a href="votes.html" aria-current="page">Council votes</a>
     </nav>
   </header>
+
+  <section class="card compact" id="city-hall-news" data-items="2" aria-label="City Hall news"></section>
 
   <div class="filters" role="group" aria-label="Filters">
     <label>Council term
@@ -115,6 +117,9 @@
   </section>
 
   <footer>
+    <p id="how"><strong>Where the votes come from</strong></p>
+    <p>Every recorded council and committee vote since electronic voting began in October 2020, from the City's <a href="https://data.calgary.ca/d/ruq3-99hx">Council and Committee Votes</a> data, plus this term's public hearings and committees from the published minutes. <span id="lag"></span></p>
+    <p id="awaiting" hidden></p>
     <p><strong>How the numbers work</strong></p>
     <ul>
       <li>"Adds spending" marks motions that approve new or extra money: allocating, approving, drawing or investing a dollar amount, a budget increase, new one-time or ongoing funding, approving a budget or budget adjustments, or an amendment that raises an amount. Motions only asking for a report, referring money to a later budget, cutting or moving money already approved, borrowing, or putting money into a reserve aren't counted. The words that matched show when you hover the label. It's read from the motion's wording, so it misses some spending motions rather than count ones that aren't.</li>
@@ -129,6 +134,7 @@
 </main>
 
 <script src="assets/common.js"></script>
+<script src="assets/news.js" defer></script>
 <script>
 (() => {
   const { $, money, num, pct, dayName, el, hover, hbars, table, onResize } = YYC;
@@ -301,6 +307,7 @@
     new: ["From minutes", "Not in the City's votes data yet", "Read from this meeting's published minutes. It's swapped for the City's own record once the City adds the meeting."],
     extra: ["From minutes", "The City's votes data leaves out this meeting", "Read from this meeting's published minutes. The City's votes data doesn't cover public hearings or most committees."],
     summary: ["From summary", "Not in the minutes yet", "Read from the City's Summary of Proceedings for this meeting day. It's swapped for the minutes once they're posted, then for the City's own record."],
+    news: ["Unofficial: news report", "Not in the City's records yet", "The City hasn't posted any record of this meeting day yet, so this vote is taken from a news outlet's vote tracker (linked). It's replaced by the City's Summary of Proceedings or minutes as soon as they're posted."],
     gap: ["Missing from City data", "The City's votes data skipped this vote", "The City's data has this meeting but not this vote, so it's read from the meeting's published minutes."],
   };
   function motionCell(m) {
@@ -441,6 +448,7 @@
       }));
       const latest = motions.reduce((m, x) => (x.date > m ? x.date : m), "");
       $("latest").textContent = dayName(latest);
+      $("latest-top").textContent = dayName(latest) + (motions.some((m) => m.date === latest && m.minutesKind === "news") ? " (unofficial, from news reports)" : "");
       // The City publishes votes about monthly, so say how current its data is
       // and which later meetings were filled in from their minutes.
       const cityLatest = data.city_latest || latest;
@@ -449,11 +457,29 @@
       $("lag").textContent = latest > cityLatest
         ? `The City adds new votes about once a month, and its data runs to ${dayName(cityLatest)}${updated}. Meetings since then, up to ${dayName(latest)}, are read from their published minutes and marked “From minutes” until the City catches up. Minutes don't say who was absent.`
         : `The City adds new votes about once a month, so the latest meeting here is ${dayName(latest)}${updated}.`;
+      const fromNews = motions.filter((m) => m.minutesKind === "news");
+      if (fromNews.length) {
+        const days = [...new Set(fromNews.map((m) => m.date))].sort().map(dayName).join(", ");
+        $("lag").textContent += ` For budget days the City hasn't posted any record of yet (${days}), ${fromNews.length} votes are taken from a news outlet's vote tracker and marked “Unofficial: news report” until the City's own record replaces them.`;
+      }
       const ck = data.check;
       if (ck && ck.minutes_votes) {
         $("lag").textContent += ck.missing
           ? ` We also check the City's data against the minutes of every meeting this term: ${num(ck.missing)} of ${num(ck.minutes_votes)} recorded votes were missing from it, so they're added from the minutes and marked “Missing from City data”.`
           : ` We also check the City's data against the minutes of every meeting this term, and all ${num(ck.minutes_votes)} recorded votes are in it.`;
+      }
+      // Meetings already held whose minutes the City hasn't posted yet: their
+      // votes are added automatically on the first daily run after they are.
+      const waiting = data.awaiting || [];
+      if (waiting.length) {
+        const p = $("awaiting");
+        p.append(`Not in yet: ${waiting.length === 1 ? "this meeting was" : `these ${waiting.length} meetings were`} held, but the City hasn't posted ${waiting.length === 1 ? "its" : "their"} minutes, so ${waiting.length === 1 ? "its" : "their"} votes will be added automatically once it does: `);
+        waiting.forEach(([date, type, url], i) => {
+          const a = document.createElement("a");
+          a.href = url; a.textContent = `${type}, ${dayName(date)}`;
+          p.append(a, i < waiting.length - 1 ? "; " : ".");
+        });
+        p.hidden = false;
       }
       const bind = (id, key, evt = "change") => $(id).addEventListener(evt, (e) => { state[key] = e.target.value; state.shown = 100; render(); });
       bind("f-term", "term"); bind("f-meeting", "meeting"); bind("f-money", "money"); bind("f-q", "q", "input"); bind("f-their", "their");

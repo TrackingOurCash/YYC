@@ -20,10 +20,10 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main # a run queued behind another starts from that run's data
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -43,7 +43,7 @@ jobs:
         run: python scripts/run_source.py votes "Council votes (Open Calgary)" --keep data/votes/motions.csv data/votes/ballots.csv data/votes/dataset.json -- python collectors/votes.py
       - name: Council votes from meeting minutes (newer meetings, public hearings, committees, and a check of the City's data)
         if: ${{ !cancelled() }}
-        run: python scripts/run_source.py votes_minutes "Council votes from meeting minutes" --keep data/votes/minutes_motions.csv data/votes/minutes_ballots.csv data/votes/minutes_meetings.csv -- python collectors/votes_minutes.py
+        run: python scripts/run_source.py votes_minutes "Council votes from meeting minutes" --keep data/votes/minutes_motions.csv data/votes/minutes_ballots.csv data/votes/minutes_meetings.csv data/votes/awaiting_minutes.csv -- python collectors/votes_minutes.py
       - name: Salary list (Open Calgary)
         if: ${{ !cancelled() }}
         run: python scripts/run_source.py compensation "Salary list (Open Calgary)" --keep data/jobs/compensation.csv -- python collectors/compensation.py
@@ -56,6 +56,9 @@ jobs:
       - name: City staff and payroll (annual reports and budget)
         if: ${{ !cancelled() }}
         run: python scripts/run_source.py workforce "City staff and payroll" --keep data/workforce -- python collectors/workforce.py
+      - name: City Hall news headlines (LiveWire Calgary, The Sprawl)
+        if: ${{ !cancelled() }}
+        run: python scripts/run_source.py news "City Hall news headlines" --keep data/news -- python collectors/news.py
       - name: Build jobs data
         if: ${{ !cancelled() }}
         run: python scripts/build_jobs_summary.py
@@ -68,6 +71,9 @@ jobs:
       - name: Build grants data
         if: ${{ !cancelled() }}
         run: python scripts/build_grants.py
+      - name: Build news headlines
+        if: ${{ !cancelled() }}
+        run: python scripts/build_news.py
       - name: Build staff data
         if: ${{ !cancelled() }}
         run: python scripts/build_workforce.py

@@ -136,6 +136,11 @@ def read_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def awaiting_from() -> str:
+    """Meetings older than this with still no minutes are left off the list."""
+    return (dt.date.today() - dt.timedelta(days=90)).isoformat()
+
+
 def calendar(s: requests.Session, start: str, end: str) -> list[dict]:
     """Meetings between two dates, a month of the calendar at a time."""
     out, day, last = [], dt.date.fromisoformat(start), dt.date.fromisoformat(end)
@@ -161,9 +166,16 @@ def run(since: str | None = None, reread: bool = False) -> dict:
     old_ballots = [] if reread else read_csv(OUT / "minutes_ballots.csv")
     motions, ballots, read = [], [], []
     seen_ids: set[str] = set()
+    awaiting = []
     for m in sorted(calendar(s, start, dt.date.today().isoformat()), key=lambda m: m.get("StartDate", "")):
         name, date = m.get("MeetingName", "").strip(), m.get("StartDate", "")[:10].replace("/", "-")
         has_minutes = any(d.get("Type") == "PostMinutes" for d in m.get("MeetingDocumentLink") or [])
+        # Held, but no minutes posted yet (council's own minutes come after
+        # its next meeting; budget deliberations only once they all end).
+        # Listed on the votes page so it's clear which votes are still to come.
+        if not has_minutes and date and date < dt.date.today().isoformat() and date >= awaiting_from():
+            awaiting.append({"escribe_id": str(m["ID"]), "date": date, "meeting_type": name,
+                             "url": f"{PORTAL}/Meeting.aspx?Id={m['ID']}&lang=English"})
         if not has_minutes or not date or str(m["ID"]) in done or str(m["ID"]) in seen_ids:
             continue
         seen_ids.add(str(m["ID"]))
@@ -204,8 +216,10 @@ def run(since: str | None = None, reread: bool = False) -> dict:
     write_csv(OUT / "minutes_ballots.csv", ballots, ["motion_id", "voter", "vote"], sort_key=lambda b: (b["motion_id"], b["voter"]))
     write_csv(OUT / "minutes_meetings.csv", old_meetings + read, ["escribe_id", "date", "meeting_type", "motions", "read_on"],
               sort_key=lambda m: (m["date"], m["meeting_type"], m["escribe_id"]))
+    write_csv(OUT / "awaiting_minutes.csv", awaiting, ["escribe_id", "date", "meeting_type", "url"],
+              sort_key=lambda m: (m["date"], m["meeting_type"], m["escribe_id"]), min_share=0)
     unmatched = sorted({b["voter"] for b in ballots} - set(by_surname.values()))
-    return {"from": start, "meetings_read": [f"{m['date']} {m['meeting_type']} ({m['motions']})" for m in read],
+    return {"from": start, "awaiting_minutes": len(awaiting), "meetings_read": [f"{m['date']} {m['meeting_type']} ({m['motions']})" for m in read],
             "motions": len(motions), "unmatched_names": unmatched}
 
 

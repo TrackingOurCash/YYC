@@ -302,6 +302,7 @@
     new: ["From minutes", "Not in the City's votes data yet", "Read from this meeting's published minutes. It's swapped for the City's own record once the City adds the meeting."],
     extra: ["From minutes", "The City's votes data leaves out this meeting", "Read from this meeting's published minutes. The City's votes data doesn't cover public hearings or most committees."],
     summary: ["From summary", "Not in the minutes yet", "Read from the City's Summary of Proceedings for this meeting day. It's swapped for the minutes once they're posted, then for the City's own record."],
+    news: ["Unofficial: news report", "Not in the City's records yet", "The City hasn't posted any record of this meeting day yet, so this vote is taken from a news outlet's vote tracker (linked). It's replaced by the City's Summary of Proceedings or minutes as soon as they're posted."],
     gap: ["Missing from City data", "The City's votes data skipped this vote", "The City's data has this meeting but not this vote, so it's read from the meeting's published minutes."],
   };
   function motionCell(m) {
@@ -450,6 +451,11 @@
       $("lag").textContent = latest > cityLatest
         ? `The City adds new votes about once a month, and its data runs to ${dayName(cityLatest)}${updated}. Meetings since then, up to ${dayName(latest)}, are read from their published minutes and marked “From minutes” until the City catches up. Minutes don't say who was absent.`
         : `The City adds new votes about once a month, so the latest meeting here is ${dayName(latest)}${updated}.`;
+      const fromNews = motions.filter((m) => m.minutesKind === "news");
+      if (fromNews.length) {
+        const days = [...new Set(fromNews.map((m) => m.date))].sort().map(dayName).join(", ");
+        $("lag").textContent += ` For budget days the City hasn't posted any record of yet (${days}), ${fromNews.length} votes are taken from a news outlet's vote tracker and marked “Unofficial: news report” until the City's own record replaces them.`;
+      }
       const ck = data.check;
       if (ck && ck.minutes_votes) {
         $("lag").textContent += ck.missing

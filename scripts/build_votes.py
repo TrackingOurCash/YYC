@@ -250,6 +250,32 @@ def _group(rows):
     return out
 
 
+def from_news(rows: list[dict], meetings: list[dict], motions: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Votes entered by hand from news reports (data/votes/news_votes.csv),
+    for meeting days the City hasn't posted any record of yet, such as budget
+    deliberations, whose minutes come only once the whole meeting ends. Each
+    row names the eScribe meeting(s) it belongs to; once minutes for any of
+    them have been read, or the City's data or a Summary of Proceedings has
+    that day, the row is dropped in favour of the official record."""
+    read_ids = {m["escribe_id"] for m in meetings if m.get("motions") not in ("", "0")}
+    official = {(m["date"], m["meeting_type"]) for m in motions}
+    keep, ballots = [], []
+    for i, r in enumerate(rows):
+        if read_ids & set(r["escribe_ids"].split(";")) or (r["date"], r["meeting_type"]) in official:
+            continue
+        mid = "n" + str(i).zfill(4) + re.sub(r"\W", "", r["date"])
+        amount = re.findall(r"\$([\d.]+) million", r["resolution"])
+        keep.append({
+            "id": mid, "date": r["date"], "meeting_type": r["meeting_type"], "result": r["result"],
+            "mentions_money": "yes" if amount else "",
+            "largest_amount": str(int(max(float(a) for a in amount) * 1_000_000)) if amount else "",
+            "resolution": r["resolution"], "minutes_url": r["source_url"], "kind": "news",
+        })
+        ballots += [{"motion_id": mid, "voter": v, "vote": vote}
+                    for vote, col in (("Yes", "yes"), ("No", "no")) for v in r[col].split(";") if v]
+    return keep, ballots
+
+
 def main() -> None:
     motions = read("motions.csv")
     ballots = read("ballots.csv")
@@ -258,6 +284,9 @@ def main() -> None:
     recent_ids = {m["id"] for m in recent}
     motions += recent
     ballots += [b for b in read("minutes_ballots.csv") if b["motion_id"] in recent_ids]
+    news, news_ballots = from_news(read("news_votes.csv"), read("minutes_meetings.csv"), motions)
+    motions += news
+    ballots += news_ballots
 
     aliases = person_aliases({b["voter"] for b in ballots})
     voters = sorted({aliases.get(b["voter"], b["voter"]) for b in ballots})

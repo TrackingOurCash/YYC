@@ -8,6 +8,9 @@
   apply(read());
 
   document.addEventListener("DOMContentLoaded", () => {
+    // Today's date in Calgary for the masthead's dateline.
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Edmonton", weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    document.querySelectorAll(".dateline .today").forEach((n) => { n.textContent = today; });
     const nav = document.querySelector("nav.tabs");
     if (!nav) return;
     const group = document.createElement("div");

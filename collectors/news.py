@@ -2,6 +2,7 @@
 
 LiveWire Calgary's headlines come from its RSS feed; The Sprawl has no feed,
 so its newest stories and Sprawlcast episodes are read from its own pages.
+Each headline also gets the preview picture its page offers (og:image).
 X accounts can't be read without signing in, so the panel links to them
 without previews.
 
@@ -100,6 +101,24 @@ def sprawl(s: requests.Session) -> list[dict]:
     return items[:KEEP]
 
 
+def add_images(s: requests.Session, items: list[dict]) -> None:
+    """Each headline's preview picture: the og:image (or twitter:image) its
+    page gives link previews. A page that can't be read just has none."""
+    for it in items:
+        if it.get("image"):
+            continue
+        try:
+            r = s.get(it["url"], timeout=30)
+            r.raise_for_status()
+            soup = BeautifulSoup(r.text, "html.parser")
+            tag = (soup.find("meta", property="og:image") or soup.find("meta", attrs={"name": "twitter:image"})
+                   or soup.find("meta", property="og:image:url"))
+            if tag and tag.get("content", "").startswith(("https://", "//", "/")):
+                it["image"] = urljoin(it["url"], tag["content"])
+        except Exception:
+            pass
+
+
 def run() -> dict:
     s = requests.Session()
     s.headers["User-Agent"] = USER_AGENT
@@ -110,6 +129,12 @@ def run() -> dict:
             got[key] = fn(s)
             if not got[key]:
                 raise RuntimeError("no headlines found")
+            # Reuse pictures already found for the same headline.
+            known = {i["url"]: i.get("image") for i in old.get("sources", {}).get(key, []) if i.get("image")}
+            for i in got[key]:
+                if i["url"] in known:
+                    i["image"] = known[i["url"]]
+            add_images(s, got[key])
         except Exception as e:  # keep that source's last headlines
             errors[key] = f"{type(e).__name__}: {e}"
             got[key] = old.get("sources", {}).get(key, [])

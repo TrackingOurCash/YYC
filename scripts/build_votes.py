@@ -29,11 +29,14 @@ from __future__ import annotations
 import csv
 import json
 import re
+import sys
 from collections import defaultdict
 from difflib import SequenceMatcher
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "collectors"))
+from votes import MONEY_RE  # noqa: E402
 SRC = ROOT / "data" / "votes"
 OUT = ROOT / "site" / "data" / "votes.json"
 
@@ -268,7 +271,7 @@ def from_news(rows: list[dict], meetings: list[dict], motions: list[dict]) -> tu
         amount = re.findall(r"\$([\d.]+) million", r["resolution"])
         keep.append({
             "id": mid, "date": r["date"], "meeting_type": r["meeting_type"], "result": r["result"],
-            "mentions_money": "yes" if amount else "",
+            "mentions_money": "yes" if amount or MONEY_RE.search(r["resolution"]) else "",
             "largest_amount": str(int(max(float(a) for a in amount) * 1_000_000)) if amount else "",
             "resolution": r["resolution"], "minutes_url": r["source_url"], "kind": "news",
         })

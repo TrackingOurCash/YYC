@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calgary data sources</title>
+<meta name="description" content="Every source used to build the Tracking Our Cash Calgary datasets, with links to the original data and to the copies kept in the project's repository.">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<style>
+  .src { table-layout: fixed; width: 100%; min-width: 720px; }
+  .src th:nth-child(1) { width: 24%; }
+  .src th:nth-child(2) { width: 34%; }
+  .src th:nth-child(3) { width: 14%; }
+  .src th:nth-child(4) { width: 28%; }
+  .src code { overflow-wrap: anywhere; }
+  .src td { vertical-align: top; }
+  .src code { font-size: 12px; }
+  section.card + section.card { margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="masthead small">
+      <div class="inner"><a class="name" href="./">Tracking Our Cash</a></div>
+      <div class="dateline"><span>Calgary edition</span><span class="today"></span><span><a href="https://trackingourcash.github.io/">More from Tracking Our Cash</a></span></div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="./">Front page</a><a href="jobs.html">City jobs</a><a href="staff.html">City staff</a><a href="budget.html">Budget</a><a href="grants.html">Grants</a><a href="votes.html">Council votes</a>
+    </nav>
+    <h1>Sources</h1>
+    <p>Every number on this site comes from something the City of Calgary publishes. This page lists each source, what we take from it, and where our copy lives so you can check it yourself.</p>
+  </header>
+
+  <section class="card" style="margin-top:24px">
+    <h2>How the data is collected</h2>
+    <p class="sub" style="margin-top:6px">A scheduled job on GitHub runs every morning at about 4:30 Calgary time (5:30 in summer), with a backup run at about 2:30pm. It downloads each source below, saves the result as plain CSV or JSON files in the project's <a href="https://github.com/TrackingOurCash/YYC">GitHub repository</a>, and rebuilds the site. Every change is a commit, so the repository's history shows what each source said on each day. The code for each step is linked in the tables.</p>
+  </section>
+
+  <section class="card">
+    <h2>Is each source working?</h2>
+    <p class="sub" style="margin-top:6px">If a source fails, the daily job tries it three times. If it still fails, the site keeps showing that source's last good data instead of a gap, and this table says so. A source that keeps failing usually means the City changed a page, and it gets fixed.</p>
+    <div class="table-wrap">
+      <table class="src" id="health">
+        <thead><tr><th>Source</th><th>Status</th><th>Last good read</th><th>Last checked</th></tr></thead>
+        <tbody><tr><td colspan="4" class="sub">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="sub" id="health-stale" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2>City jobs</h2>
+    <div class="table-wrap">
+      <table class="src">
+        <thead><tr><th>Source</th><th>What we take from it</th><th>How often</th><th>Our copy</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://www.calgary.ca/careers.html">City of Calgary careers page</a><br><span class="sub">calgary.ca, web page</span></td>
+            <td>Every open posting: title, job category, closing date and link</td>
+            <td>Daily</td>
+            <td><a href="https://github.com/TrackingOurCash/YYC/blob/main/data/jobs/postings.csv"><code>data/jobs/postings.csv</code></a>, daily copies in <a href="https://github.com/TrackingOurCash/YYC/tree/main/data/jobs/snapshots"><code>data/jobs/snapshots/</code></a><br>Code: <a href="https://github.com/TrackingOurCash/YYC/blob/main/collectors/jobs.py"><code>collectors/jobs.py</code></a></td>
+          </tr>
+          <tr>
+            <td>City job posting pages<br><span class="sub">recruiting.calgary.ca, one page per posting</span></td>
+            <td>Department, union, pay range, weekly hours, and how many permanent and temporary positions, from each posting's "Position and Pay Information" section</td>
+            <td>Daily, while a posting is open</td>
+            <td>Same file as above<br>Code: <a href="https://github.com/TrackingOurCash/YYC/blob/main/collectors/jobs.py"><code>collectors/jobs.py</code></a></td>
+          </tr>
+          <tr>
+            <td><a href="https://web.archive.org/web/2024*/calgary.ca/careers.html">Internet Archive copies of the careers page</a><br><span class="sub">web.archive.org (Wayback Machine)</span></td>
+            <td>Postings from January 2024 until daily collection started, dated by the first archived copy that lists them; pay and positions where the posting's own page was also archived</td>
+            <td>Once, as a backfill</td>
+            <td>Rows marked <code>source=archive</code> in <code>data/jobs/postings.csv</code><br>Code: <a href="https://github.com/TrackingOurCash/YYC/blob/main/scripts/backfill_jobs_from_archive.py"><code>scripts/backfill_jobs_from_archive.py</code></a></td>
+          </tr>
+          <tr>
+            <td><a href="https://data.calgary.ca/d/9bze-mzx6">Compensation Disclosure List</a><br><span class="sub">Open Calgary, dataset 9bze-mzx6</span></td>
+            <td>The salary range for every City position title, 2014 onwards, used to estimate pay when a posting doesn't show it</td>
+            <td>Daily (the City updates it yearly)</td>
+            <td><a href="https://github.com/TrackingOurCash/YYC/blob/main/data/jobs/compensation.csv"><code>data/jobs/compensation.csv</code></a><br>Code: <a href="https://github.com/TrackingOurCash/YYC/blob/main/collectors/compensation.py"><code>collectors/compensation.py</code></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>City staff and payroll</h2>
+    <div class="table-wrap">
+      <table class="src">
+        <thead><tr><th>Source</th><th>What we take from it</th><th>How often</th><th>Our copy</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://www.calgary.ca/our-finances/annual-reports.html">Annual Financial Reports</a><br><span class="sub">calgary.ca, one PDF per year, 2010 onwards (each covers five years, so figures go back to 2006)</span></td>
+            <td>Salaries, wages and benefits from "Expenses by object", and full-time equivalents (City and related authorities) and full-time equivalents per 1,000 people from "Demographic and other information"</td>
+            <td>Checked daily; a new report comes out each spring</td>
+            <td rowspan="2"><a href="https://github.com/TrackingOurCash/YYC/blob/main/data/workforce/annual_reports.csv"><code>data/workforce/annual_reports.csv</code></a>, <a href="https://github.com/TrackingOurCash/YYC/blob/main/data/workforce/budget_fte.csv"><code>data/workforce/budget_fte.csv</code></a>, list of documents read in <a href="https://github.com/TrackingOurCash/YYC/blob/main/data/workforce/documents.csv"><code>data/workforce/documents.csv</code></a><br>Code: <a href="https://github.com/TrackingOurCash/YYC/blob/main/collectors/workforce.py"><code>collectors/workforce.py</code></a></td>
+          </tr>
+          <tr>
+            <td><a href="https://www.calgary.ca/content/dam/www/cfod/finance/documents/plans-budgets-and-financial-reports/2023-2026-service-plans-budgets/2026-budget-as-approved-dec-3-2025.pdf">2026 Budget as approved, December 3, 2025</a><br><span class="sub">calgary.ca, PDF</span></td>
+            <td>Budgeted full-time equivalents for 2023 to 2026 by department and business unit, and management exempt and union positions by department</td>
+            <td>Checked daily for new budget documents, such as the 2027–2030 budget</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Budget</h2>
+    <div class="table-wrap">
+      <table class="src">
+        <thead><tr><th>Source</th><th>What we take from it</th><th>How often</th><th>Our copy</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://data.calgary.ca/d/fqax-i3nz">Calgary Open Budget</a><br><span class="sub">Open Calgary, dataset fqax-i3nz</span></td>
+            <td>Operating and capital budget by department, business unit and year from the 2023–2026 Service Plans and Budgets, with actual capital spending for 2023 and 2024</td>
+            <td>Daily (the City updates it yearly)</td>
+            <td><a href="https://github.com/TrackingOurCash/YYC/blob/main/data/budget/open_budget.csv"><code>data/budget/open_budget.csv</code></a><br>Code: <a href="https://github.com/TrackingOurCash/YYC/blob/main/collectors/budget.py"><code>collectors/budget.py</code></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Grants</h2>
+    <div class="table-wrap">
+      <table class="src">
+        <thead><tr><th>Source</th><th>What we take from it</th><th>How often</th><th>Our copy</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://www.calgary.ca/our-finances/civic-partners-funding.html">Civic Partners funding</a><br><span class="sub">calgary.ca, web page</span></td>
+            <td>Operating, capital, community safety and innovation grants to each Civic Partner, by year</td>
+            <td>Daily (the City updates it yearly)</td>
+            <td rowspan="2"><a href="https://github.com/TrackingOurCash/YYC/blob/main/data/grants/grants.csv"><code>data/grants/grants.csv</code></a><br>Code: <a href="https://github.com/TrackingOurCash/YYC/blob/main/collectors/grants.py"><code>collectors/grants.py</code></a></td>
+          </tr>
+          <tr>
+            <td><a href="https://www.calgary.ca/social-services/funding/organization-allocations.html">FCSS funding allocations</a><br><span class="sub">calgary.ca, web page</span></td>
+            <td>Family &amp; Community Support Services funding to each agency and program, 2021 onwards (the page now starts at 2022; we kept 2021 from earlier reads). When the City rewords or corrects a year, its latest version is what counts.</td>
+            <td>Daily (the City updates it each funding cycle)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Council votes</h2>
+    <div class="table-wrap">
+      <table class="src">
+        <thead><tr><th>Source</th><th>What we take from it</th><th>How often</th><th>Our copy</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://data.calgary.ca/d/ruq3-99hx">Council and Committee Votes</a><br><span class="sub">Open Calgary, dataset ruq3-99hx</span></td>
+            <td>Every recorded vote at council and committee meetings since October 7, 2020: meeting, date, motion text, result, and each member's vote</td>
+            <td>Daily (the City adds new votes about monthly)</td>
+            <td><a href="https://github.com/TrackingOurCash/YYC/blob/main/data/votes/motions.csv"><code>data/votes/motions.csv</code></a>, <a href="https://github.com/TrackingOurCash/YYC/blob/main/data/votes/ballots.csv"><code>data/votes/ballots.csv</code></a><br>Code: <a href="https://github.com/TrackingOurCash/YYC/blob/main/collectors/votes.py"><code>collectors/votes.py</code></a></td>
+          </tr>
+          <tr>
+            <td><a href="https://pub-calgary.escribemeetings.com/">Council and committee minutes</a><br><span class="sub">City of Calgary meetings portal (eScribe)</span></td>
+            <td>Recorded votes from every meeting's minutes since the October 2025 election: motion text, result, and who voted for and against. They fill in meetings the dataset above doesn't have yet, plus public hearings and committees it never covers. For meetings it does have, each vote in the minutes is matched to the City's record, and any it left out are kept and marked; the result of that check is in <a href="https://github.com/TrackingOurCash/YYC/blob/main/data/votes/check.json"><code>data/votes/check.json</code></a>. Agendas list what will be discussed but not votes, so a meeting's votes appear once its minutes are posted. For budget meetings the City also posts a daily Summary of Proceedings with the votes; we add those by hand (the portal only serves them to a browser) and swap them for the minutes later. Minutes don't list absences.</td>
+            <td>Daily</td>
+            <td><a href="https://github.com/TrackingOurCash/YYC/blob/main/data/votes/minutes_motions.csv"><code>data/votes/minutes_motions.csv</code></a>, <a href="https://github.com/TrackingOurCash/YYC/blob/main/data/votes/minutes_ballots.csv"><code>data/votes/minutes_ballots.csv</code></a>, <a href="https://github.com/TrackingOurCash/YYC/blob/main/data/votes/minutes_meetings.csv"><code>data/votes/minutes_meetings.csv</code></a><br>Code: <a href="https://github.com/TrackingOurCash/YYC/blob/main/collectors/votes_minutes.py"><code>collectors/votes_minutes.py</code></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>City Hall news</h2>
+    <div class="table-wrap">
+      <table class="src">
+        <thead><tr><th>Source</th><th>What we take from it</th><th>How often</th><th>Our copy</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://livewirecalgary.com/">LiveWire Calgary</a>, <a href="https://www.sprawlcalgary.com/sprawlcast">The Sprawl and Sprawlcast</a><br><span class="sub">Also linked: <a href="https://x.com/AdamMacVicar">@AdamMacVicar</a> and <a href="https://x.com/KybrdWrrr">@KybrdWrrr</a> on X</span></td>
+            <td>The latest headlines, shown with links in the "City Hall news" panel on the overview and votes pages (LiveWire from its RSS feed, The Sprawl from its story and podcast pages). X posts can't be read without signing in, so those accounts are links only. When the City hasn't posted any record of a budget day yet, votes reported with each member's vote by The Sprawl's <a href="https://www.sprawlcalgary.com/city-council-budget-2027-2030">budget vote tracker</a> are added by hand, marked "Unofficial: news report", and replaced by the City's record once it's posted.</td>
+            <td>Daily</td>
+            <td><a href="https://github.com/TrackingOurCash/YYC/blob/main/data/news/latest.json"><code>data/news/latest.json</code></a>, <a href="https://github.com/TrackingOurCash/YYC/blob/main/data/votes/news_votes.csv"><code>data/votes/news_votes.csv</code></a><br>Code: <a href="https://github.com/TrackingOurCash/YYC/blob/main/collectors/news.py"><code>collectors/news.py</code></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>How each page turns these into totals is explained under "How the numbers work" at the bottom of that page. Something missing or wrong? Open an issue on <a href="https://github.com/TrackingOurCash/YYC/issues">GitHub</a>.</p>
+  </footer>
+</main>
+<script>
+  // Each source's last run, from data/status.json (written by scripts/run_source.py).
+  (() => {
+    const day = (d) => (d ? new Date(d + "T12:00").toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" }) : "–");
+    const body = document.querySelector("#health tbody");
+    fetch("data/status.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((status) => {
+        const rows = Object.values(status).sort((a, b) => a.title.localeCompare(b.title));
+        if (!rows.length) { body.innerHTML = '<tr><td colspan="4" class="sub">No runs recorded yet.</td></tr>'; return; }
+        // The daily job itself can stop (GitHub skipped it Nov 7-11, 2026); say so if it hasn't run lately.
+        const lastRun = rows.reduce((m, s) => (s.last_run > m ? s.last_run : m), "");
+        if (lastRun && Date.now() - new Date(lastRun + "T12:00").getTime() > 2.5 * 864e5) {
+          const note = document.getElementById("health-stale");
+          note.textContent = `The daily update last ran on ${day(lastRun)}, so everything on the site is as of that day until it runs again.`;
+          note.hidden = false;
+        }
+        body.replaceChildren(...rows.map((s) => {
+          const tr = document.createElement("tr");
+          const cells = [s.title, "", day(s.last_ok), day(s.last_run)].map((t) => { const td = document.createElement("td"); td.textContent = t; return td; });
+          const state = document.createElement("span");
+          state.className = "result";
+          state.style.setProperty("--dot", s.fails_in_row ? "var(--s2)" : "var(--s1)");
+          state.textContent = s.fails_in_row ? `Failing since ${day(s.failing_since)}, showing earlier data` : "Working";
+          if (s.fails_in_row && s.last_error) state.title = s.last_error;
+          cells[1].append(state);
+          tr.append(...cells);
+          return tr;
+        }));
+      })
+      .catch(() => { body.innerHTML = '<tr><td colspan="4" class="sub">Status not available.</td></tr>'; });
+  })();
+</script>
+</body>
+</html>

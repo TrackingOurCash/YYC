@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calgary council votes</title>
+<meta name="description" content="Every recorded City of Calgary council and committee vote since October 2020, with how each member voted.">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="masthead small">
+      <div class="inner"><a class="name" href="./">Tracking Our Cash</a></div>
+      <div class="dateline"><span>Calgary edition</span><span class="today"></span><span><a href="https://trackingourcash.github.io/">More from Tracking Our Cash</a></span></div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="./">Front page</a><a href="jobs.html">City jobs</a><a href="staff.html">City staff</a><a href="budget.html">Budget</a><a href="grants.html">Grants</a><a href="votes.html" aria-current="page">Council votes</a>
+    </nav>
+    <h1>Calgary council votes</h1>
+    <p class="brief">How each member voted on every recorded council and committee motion since October 2020. Latest vote: <span id="latest-top">–</span>. <a href="#how">How this is collected ↓</a></p>
+  </header>
+
+  <section class="card compact" id="city-hall-news" data-items="2" aria-label="City Hall news"></section>
+
+  <div class="filters" role="group" aria-label="Filters">
+    <label>Council term
+      <select id="f-term">
+        <option value="2025">2025 to now</option>
+        <option value="2021">2021–2025</option>
+        <option value="2017">2017–2021 (from Oct 2020)</option>
+        <option value="">All terms</option>
+      </select>
+    </label>
+    <label>Meetings
+      <select id="f-meeting">
+        <option value="council">Council meetings</option>
+        <option value="">Council and committees</option>
+      </select>
+    </label>
+    <label>Motions
+      <select id="f-money">
+        <option value="money">Mentioning money</option>
+        <option value="spend">Adding spending</option>
+        <option value="">All motions</option>
+      </select>
+    </label>
+    <label>Search motion text
+      <input type="search" id="f-q" placeholder="e.g. Green Line, arena, housing">
+    </label>
+  </div>
+
+  <section class="hero" aria-label="Totals">
+    <div class="card stat big">
+      <div class="label">Motions voted on</div>
+      <div class="value" id="s-motions">–</div>
+      <div class="note" id="s-motions-note"></div>
+    </div>
+    <div class="card stat"><div class="label">Carried</div><div class="value" id="s-carried">–</div></div>
+    <div class="card stat"><div class="label">Unanimous</div><div class="value" id="s-unanimous">–</div></div>
+    <div class="card stat"><div class="label">Decided by 1 or 2 votes</div><div class="value" id="s-close">–</div></div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>Follow councillors</h2>
+    <p class="sub">Pick one or more members to see how they voted on each motion in view, side by side. You can also select a member in the chart below.</p>
+    <div class="chips" id="chips" role="group" aria-label="Councillors"></div>
+    <div id="picked" hidden>
+      <div class="filters" style="margin:16px 0 8px">
+        <label>Show motions
+          <select id="f-their">
+            <option value="">All they voted on</option>
+            <option value="no">Where any of them voted No</option>
+            <option value="yes">Where any of them voted Yes</option>
+            <option value="absent">Where any of them was absent</option>
+            <option value="split">Where they voted differently</option>
+            <option value="losing">Where any of them was on the losing side</option>
+            <option value="spend">Where any of them voted to add spending</option>
+          </select>
+        </label>
+        <button class="load-more" id="clear" style="margin:0 0 2px">Clear selection</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Councillor</th><th class="num">Votes cast</th><th class="num">Yes</th><th class="num">No</th><th class="num">Voted No</th><th class="num">Absent</th><th class="num">On the losing side</th><th class="num">Voted to add spending</th></tr></thead>
+          <tbody id="picked-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card-head">
+      <h2 id="m-title">How often each member voted No</h2>
+      <div class="seg" id="m-mode" role="group" aria-label="Show">
+        <button type="button" data-mode="no" aria-pressed="true">No</button>
+        <button type="button" data-mode="yes" aria-pressed="false">Yes</button>
+        <button type="button" data-mode="spend" aria-pressed="false">Voted to add spending</button>
+      </div>
+    </div>
+    <p class="sub" id="m-sub"></p>
+    <div class="hbars" id="c-members"></div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card-head">
+      <h2>Motions</h2>
+      <button class="load-more" id="reset" type="button" style="margin:0">Reset / show all</button>
+    </div>
+    <p class="sub" id="t-sub"></p>
+    <div class="seat-legend" aria-hidden="true" style="margin:-4px 0 10px"><span><i class="yes"></i>Yes</span><span><i class="no"></i>No</span><span><i class="away"></i>Absent</span><span>Seats show each member's vote, Yes from the left and No from the right. Hover one for names.</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr id="t-head"></tr></thead>
+        <tbody id="t-body"></tbody>
+      </table>
+    </div>
+    <button class="load-more" id="more" hidden>Show 100 more</button>
+  </section>
+
+  <footer>
+    <p id="how"><strong>Where the votes come from</strong></p>
+    <p>Every recorded council and committee vote since electronic voting began in October 2020, from the City's <a href="https://data.calgary.ca/d/ruq3-99hx">Council and Committee Votes</a> data, plus this term's public hearings and committees from the published minutes. <span id="lag"></span></p>
+    <p id="awaiting" hidden></p>
+    <p><strong>How the numbers work</strong></p>
+    <ul>
+      <li>"Adds spending" marks motions that approve new or extra money: allocating, approving, drawing or investing a dollar amount, a budget increase, new one-time or ongoing funding, approving a budget or budget adjustments, or an amendment that raises an amount. Motions only asking for a report, referring money to a later budget, cutting or moving money already approved, borrowing, or putting money into a reserve aren't counted. The words that matched show when you hover the label. It's read from the motion's wording, so it misses some spending motions rather than count ones that aren't.</li>
+      <li>"Voted to add spending" counts a member's Yes votes on those motions, whether or not the motion carried.</li>
+      <li>"Mentioning money" means the motion's text includes a dollar figure or a word like budget, funding, grant, capital, levy, tax, contract or cost. It catches spending decisions but also some procedural motions; read the text to be sure.</li>
+      <li>The City's data has no motion number. Votes are grouped by meeting, date, wording and result, so two identically worded motions with the same result in one meeting may be counted as one.</li>
+      <li>Council terms start at the general elections of October 18, 2021 and October 20, 2025. Votes before October 7, 2020 aren't in the data; see the <a href="https://www.calgary.ca/agendaminutes">City's minutes</a> for those.</li>
+    </ul>
+    <p>Data: <a href="https://data.calgary.ca/d/ruq3-99hx">Council and Committee Votes</a> on Open Calgary. We check it daily, but the City only adds new votes about once a month<span id="city-updated"></span>, so newer meetings come from the minutes on the City's <a href="https://pub-calgary.escribemeetings.com/">meetings portal</a> until it does. Public hearings and committees the City's data leaves out come from the minutes too, and every day the City's data is checked against the minutes of every meeting this term so no vote goes missing. Code: <a href="https://github.com/TrackingOurCash/YYC">github.com/TrackingOurCash/YYC</a>. Latest vote in the data: <span id="latest">–</span>.</p>
+    <p class="sources-link"><a href="sources.html">Sources: where every dataset on this site comes from →</a></p>
+  </footer>
+</main>
+
+<script src="assets/common.js"></script>
+<script src="assets/news.js" defer></script>
+<script>
+(() => {
+  const { $, money, num, pct, dayName, el, hover, hbars, table, onResize } = YYC;
+  const TERMS = { "2017": ["2020-10-07", "2021-10-18"], "2021": ["2021-10-18", "2025-10-20"], "2025": ["2025-10-20", "9999"] };
+  let voters = [], types = [], motions = [];
+  const state = { term: "2025", meeting: "council", money: "money", q: "", their: "", picked: [], mode: "no", sort: "date", dir: -1, shown: 100 };
+
+  // A member's vote on a motion: "Yes", "No", "Absent", or "" when they weren't a voter.
+  const voteOf = (m, i) => (m.yes.includes(i) ? "Yes" : m.no.includes(i) ? "No" : m.absent.includes(i) ? "Absent" : "");
+  const losing = (m, i) => { const v = voteOf(m, i); return (v === "Yes" && !m.carried) || (v === "No" && m.carried); };
+
+  function inScope() {
+    const [from, to] = state.term ? TERMS[state.term] : ["", "9999"];
+    const q = state.q.trim().toLowerCase();
+    return motions.filter((m) =>
+      m.date >= from && m.date < to &&
+      (!state.meeting || m.council) &&
+      (!state.money || (state.money === "spend" ? m.spend : m.money)) &&
+      (!q || m.text.toLowerCase().includes(q)));
+  }
+  function filtered() {
+    const rows = inScope();
+    const P = state.picked;
+    if (!P.length) return rows;
+    return rows.filter((m) => {
+      const votes = P.map((i) => voteOf(m, i));
+      if (votes.every((v) => !v)) return false;
+      switch (state.their) {
+        case "no": return votes.includes("No");
+        case "yes": return votes.includes("Yes");
+        case "absent": return votes.includes("Absent");
+        case "split": return votes.includes("Yes") && votes.includes("No");
+        case "losing": return P.some((i) => losing(m, i));
+        case "spend": return !!m.spend && votes.includes("Yes");
+        default: return true;
+      }
+    });
+  }
+
+  function togglePick(i) {
+    state.picked = state.picked.includes(i) ? state.picked.filter((x) => x !== i) : [...state.picked, i];
+    state.shown = 100;
+    render();
+  }
+
+  function renderChips() {
+    // Everyone with a vote in the selected term and meetings, current members first by name.
+    const seen = new Set();
+    for (const m of inScope()) for (const i of [...m.yes, ...m.no, ...m.absent]) seen.add(i);
+    for (const i of state.picked) seen.add(i);
+    const list = [...seen].sort((a, b) => voters[a].localeCompare(voters[b]));
+    $("chips").replaceChildren(...list.map((i) => {
+      const b = el("button", { className: "chip", type: "button" }, voters[i]);
+      b.setAttribute("aria-pressed", state.picked.includes(i) ? "true" : "false");
+      b.addEventListener("click", () => togglePick(i));
+      return b;
+    }));
+    if (!list.length) $("chips").append(el("span", { className: "sub" }, "No members voted on the motions in view."));
+  }
+
+  function renderPicked() {
+    $("picked").hidden = !state.picked.length;
+    const rows = inScope();
+    $("picked-body").replaceChildren(...state.picked.map((i) => {
+      let yes = 0, no = 0, absent = 0, lost = 0, spend = 0;
+      for (const m of rows) {
+        const v = voteOf(m, i);
+        if (v === "Yes") yes++; else if (v === "No") no++; else if (v === "Absent") absent++;
+        if (losing(m, i)) lost++;
+        if (v === "Yes" && m.spend) spend++;
+      }
+      const cast = yes + no;
+      const tr = el("tr");
+      const cells = [voters[i], num(cast), num(yes), num(no), cast ? pct(no / cast) : "–", num(absent), cast ? pct(lost / cast) : "–", num(spend)];
+      cells.forEach((c, k) => tr.append(el("td", { className: k ? "num" : "" }, c)));
+      return tr;
+    }));
+  }
+
+  function renderStats(rows) {
+    const carried = rows.filter((m) => m.carried).length;
+    const unanimous = rows.filter((m) => m.no.length === 0 || m.yes.length === 0).length;
+    const close = rows.filter((m) => m.yes.length && m.no.length && Math.abs(m.yes.length - m.no.length) <= 2).length;
+    $("s-motions").textContent = num(rows.length);
+    const dates = rows.map((m) => m.date).sort();
+    $("s-motions-note").textContent = rows.length ? `${dayName(dates[0])} to ${dayName(dates[dates.length - 1])}` : "No motions match these filters";
+    $("s-carried").textContent = rows.length ? pct(carried / rows.length) : "–";
+    $("s-unanimous").textContent = rows.length ? pct(unanimous / rows.length) : "–";
+    $("s-close").textContent = num(close);
+  }
+
+  const MODES = {
+    no: {
+      title: "How often each member voted No",
+      sub: "Share of each member's Yes and No votes that were No, on the motions in view. Members with fewer than 10 votes in view aren't shown. Hover a row for counts; select one to follow that member and highlight their No votes in the table below.",
+    },
+    yes: {
+      title: "How often each member voted Yes",
+      sub: "Share of each member's Yes and No votes that were Yes, on the motions in view. Members with fewer than 10 votes in view aren't shown. Hover a row for counts; select one to follow that member and highlight their Yes votes in the table below.",
+    },
+    spend: {
+      title: "How many times each member voted to add spending",
+      sub: "Yes votes on the motions in view that add spending, which are highlighted in the table below. Hover a row for how often they voted against; select one to follow that member and highlight only the spending they voted for.",
+    },
+  };
+
+  function renderMembers(rows) {
+    const mode = state.mode;
+    $("m-title").textContent = MODES[mode].title;
+    $("m-sub").textContent = MODES[mode].sub;
+    for (const b of $("m-mode").children) b.setAttribute("aria-pressed", b.dataset.mode === mode ? "true" : "false");
+    $("c-members").classList.toggle("spend", mode === "spend");
+
+    const c = voters.map(() => ({ yes: 0, no: 0, absent: 0 }));
+    for (const m of mode === "spend" ? rows.filter((m) => m.spend) : rows) {
+      for (const i of m.yes) c[i].yes++;
+      for (const i of m.no) c[i].no++;
+      for (const i of m.absent) c[i].absent++;
+    }
+    const members = c.map((v, i) => ({ name: voters[i], i, ...v, cast: v.yes + v.no }));
+    let list;
+    if (mode === "spend") {
+      list = members.filter((d) => d.cast > 0).map((d) => ({
+        name: d.name,
+        i: d.i,
+        value: d.yes,
+        tip: () => [["Voted Yes", num(d.yes)], ["Voted No", num(d.no)], ["Absent", num(d.absent)], ["Share voted Yes", pct(d.yes / d.cast)]],
+      }));
+    } else {
+      const share = (d) => (mode === "no" ? d.no : d.yes) / d.cast;
+      list = members.filter((d) => d.cast >= 10).map((d) => ({
+        name: d.name,
+        i: d.i,
+        value: share(d),
+        tip: () => mode === "no"
+          ? [["Voted No", `${pct(d.no / d.cast)} (${num(d.no)})`], ["Voted Yes", num(d.yes)], ["Absent", num(d.absent)]]
+          : [["Voted Yes", `${pct(d.yes / d.cast)} (${num(d.yes)})`], ["Voted No", num(d.no)], ["Absent", num(d.absent)]],
+      }));
+    }
+    list.sort((a, b) => b.value - a.value || a.name.localeCompare(b.name));
+    hbars($("c-members"), list, {
+      format: mode === "spend" ? num : pct,
+      empty: mode === "spend" ? "None of the motions in view add spending." : "No member has 10 or more votes on these motions.",
+    });
+    [...$("c-members").children].forEach((row, k) => {
+      if (!list[k]) return;
+      row.classList.add("pick");
+      const pick = () => togglePick(list[k].i);
+      row.addEventListener("click", pick);
+      row.addEventListener("keydown", (e) => e.key === "Enter" && pick());
+    });
+  }
+
+  const names = (idx) => idx.map((i) => voters[i]).join(", ");
+  // Long No lists swamp the row; past 7 names, say who didn't vote No instead.
+  function noNames(m) {
+    if (m.no.length <= 7) return names(m.no);
+    return m.yes.length && m.yes.length <= 4 ? `${m.no.length} members, all but ${names(m.yes)}` : `${m.no.length} members`;
+  }
+  function motionText(m) {
+    const short = m.text.length > 220 ? m.text.slice(0, 220).replace(/\s+\S*$/, "") + "…" : m.text;
+    if (short === m.text) return el("span", {}, m.text);
+    const d = el("details");
+    const s = el("summary");
+    s.append(el("span", {}, short + " "), el("span", { className: "more-toggle" }, "Read more"));
+    d.append(s, el("div", { className: "full" }, m.text));
+    return d;
+  }
+  const MINUTES_TAGS = {
+    new: ["From minutes", "Not in the City's votes data yet", "Read from this meeting's published minutes. It's swapped for the City's own record once the City adds the meeting."],
+    extra: ["From minutes", "The City's votes data leaves out this meeting", "Read from this meeting's published minutes. The City's votes data doesn't cover public hearings or most committees."],
+    summary: ["From summary", "Not in the minutes yet", "Read from the City's Summary of Proceedings for this meeting day. It's swapped for the minutes once they're posted, then for the City's own record."],
+    news: ["Unofficial: news report", "Not in the City's records yet", "The City hasn't posted any record of this meeting day yet, so this vote is taken from a news outlet's vote tracker (linked). It's replaced by the City's Summary of Proceedings or minutes as soon as they're posted."],
+    gap: ["Missing from City data", "The City's votes data skipped this vote", "The City's data has this meeting but not this vote, so it's read from the meeting's published minutes."],
+  };
+  function motionCell(m) {
+    if (!m.spend && !m.minutes) return motionText(m);
+    const tags = el("div", { className: "tags" });
+    if (m.spend) {
+      const tag = el("span", { className: "spend-tag" }, "Adds spending");
+      hover(tag, "Counted as adding spending because it says", () => [[`“${m.spend}”`, ""]]);
+      tags.append(tag);
+    }
+    if (m.minutes) {
+      const [label, title, body] = MINUTES_TAGS[m.minutesKind] || MINUTES_TAGS.new;
+      const tag = el("a", { className: "minutes-tag", href: m.minutes, target: "_blank", rel: "noopener" }, label);
+      hover(tag, title, () => [[body, ""]]);
+      tags.append(tag);
+    }
+    const box = el("div");
+    box.append(tags, motionText(m));
+    return box;
+  }
+  function resultCell(m) {
+    const span = el("span", { className: "result" }, m.carried ? "Carried" : "Defeated");
+    span.style.setProperty("--dot", m.carried ? "var(--s1)" : "var(--s2)");
+    return span;
+  }
+  // A half-circle of seats, one per member who voted or was absent: Yes from
+  // the left, then absent, then No from the right.
+  const SVG = "http://www.w3.org/2000/svg";
+  const layouts = new Map();
+  function seatLayout(n) {
+    if (layouts.has(n)) return layouts.get(n);
+    const R = 34, cx = 36, cy = 37;
+    const rows = n <= 10 ? 1 : n <= 26 ? 2 : 3;
+    const radii = rows === 1 ? [R] : Array.from({ length: rows }, (_, k) => R * (0.55 + 0.45 * k / (rows - 1)));
+    const total = radii.reduce((a, b) => a + b, 0);
+    const counts = radii.map((r) => Math.round(n * r / total));
+    counts[rows - 1] += n - counts.reduce((a, b) => a + b, 0);
+    const seats = [];
+    radii.forEach((r, k) => {
+      const c = counts[k];
+      for (let j = 0; j < c; j++) {
+        const a = Math.PI * (c === 1 ? 0.5 : 1 - j / (c - 1));
+        seats.push({ a, r, x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) });
+      }
+    });
+    seats.sort((p, q) => q.a - p.a || p.r - q.r);
+    const gaps = radii.map((r, k) => (counts[k] > 1 ? Math.PI * r / (counts[k] - 1) : 2 * r));
+    if (rows > 1) gaps.push(R * 0.45 / (rows - 1));
+    const out = { seats, dot: Math.min(4.6, 0.42 * Math.min(...gaps)) };
+    layouts.set(n, out);
+    return out;
+  }
+  function seatChart(m) {
+    const votes = [...m.yes.map(() => "yes"), ...m.absent.map(() => "away"), ...m.no.map(() => "no")];
+    if (!votes.length) return "";
+    const { seats, dot } = seatLayout(votes.length);
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("class", "seat-chart");
+    svg.setAttribute("viewBox", "0 0 72 40");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", `${m.yes.length} Yes, ${m.no.length} No${m.absent.length ? `, ${m.absent.length} absent` : ""}`);
+    seats.forEach((p, k) => {
+      const c = document.createElementNS(SVG, "circle");
+      c.setAttribute("cx", p.x.toFixed(1));
+      c.setAttribute("cy", p.y.toFixed(1));
+      c.setAttribute("r", (votes[k] === "away" ? dot - 0.6 : dot).toFixed(2));
+      c.setAttribute("class", votes[k]);
+      svg.append(c);
+    });
+    hover(svg, `${m.yes.length} Yes, ${m.no.length} No${m.absent.length ? `, ${m.absent.length} absent` : ""}`, () => [
+      ["Yes", names(m.yes) || "None"],
+      ["No", names(m.no) || "None"],
+      ...(m.absent.length ? [["Absent", names(m.absent)]] : []),
+    ]);
+    const box = el("div", { className: "seat-box" });
+    box.append(svg, el("div", { className: "seat-count" }, `${m.yes.length}–${m.no.length}`));
+    return box;
+  }
+  const SEATS = { key: "seats", label: "Vote", num: true, cls: "seats", value: (m) => m.yes.length - m.no.length, render: seatChart };
+  const COLS = [
+    { key: "date", label: "Date", desc: true, cls: "date", value: (m) => m.date, render: (m) => dayName(m.date) },
+    { key: "meeting", label: "Meeting", value: (m) => m.type },
+    { key: "text", label: "Motion", cls: "motion", value: (m) => m.text, render: motionCell },
+    { key: "amount", label: "Largest $", num: true, value: (m) => m.amount ?? -1, render: (m) => (m.amount ? money(m.amount) : "") },
+    { key: "carried", label: "Result", value: (m) => m.carried, render: resultCell },
+    { key: "noNames", label: "Voted No", value: (m) => names(m.no), render: noNames },
+    SEATS,
+  ];
+  function voteCell(m, i) {
+    const v = voteOf(m, i);
+    return el("span", { className: v === "No" ? "vote-no" : v === "Absent" ? "vote-away" : "" }, v || "–");
+  }
+  // The table highlights what the chart switch and the followed members point
+  // to: their No or Yes votes, or spending motions (that they voted for).
+  function marked(m) {
+    const P = state.picked;
+    if (state.mode === "spend") return !!m.spend && (!P.length || P.some((i) => m.yes.includes(i)));
+    return P.some((i) => (state.mode === "no" ? m.no : m.yes).includes(i));
+  }
+  function markNote(count) {
+    const P = state.picked;
+    const who = P.length === 1 ? voters[P[0]] : P.length <= 3 ? P.map((i) => voters[i]).join(" or ") : `any of the ${P.length} members you follow`;
+    const vote = state.mode === "no" ? "No" : "Yes";
+    if (state.mode === "spend") {
+      return P.length ? `; ${num(count)} highlighted: spending ${who} voted for` : `; ${num(count)} add spending and are highlighted`;
+    }
+    return P.length ? `; ${num(count)} highlighted where ${who} voted ${vote}` : `; follow a member to highlight where they voted ${vote}`;
+  }
+  function renderTable(rows) {
+    // With members picked, their votes replace the Voted No column.
+    const cols = state.picked.length
+      ? [...COLS.slice(0, -2), ...state.picked.map((i) => ({ key: `v${i}`, label: voters[i], value: (m) => voteOf(m, i), render: (m) => voteCell(m, i) })), SEATS]
+      : COLS;
+    table($("t-head"), $("t-body"), rows, cols, state, () => { state.shown = 100; renderTable(filtered()); }, { limit: state.shown, rowClass: (m) => (marked(m) ? `mark ${state.mode === "spend" ? "spend" : "vote"}` : "") });
+    $("more").hidden = rows.length <= state.shown;
+    const count = rows.filter(marked).length;
+    const all = state.mode === "spend" && !state.picked.length && state.money === "spend";
+    $("t-sub").textContent = `Showing ${num(Math.min(rows.length, state.shown))} of ${num(rows.length)} motion${rows.length === 1 ? "" : "s"}` +
+      (rows.length && !all ? markNote(count) : "") + ". Select a column to sort.";
+  }
+
+  function render() {
+    const rows = filtered();
+    renderChips();
+    renderPicked();
+    renderStats(rows);
+    renderMembers(inScope());
+    renderTable(rows);
+  }
+
+  fetch("data/votes.json", { cache: "no-cache" })
+    .then((r) => r.json())
+    .then((data) => {
+      voters = data.voters;
+      types = data.meeting_types;
+      motions = data.motions.map(([date, t, carried, money, amount, text, yes, no, absent, spend, minutes, minutesKind]) => ({
+        date, type: types[t], council: / of Council$/.test(types[t]), carried: !!carried, money: !!money, amount, text, yes, no, absent, spend, minutes, minutesKind,
+      }));
+      const latest = motions.reduce((m, x) => (x.date > m ? x.date : m), "");
+      $("latest").textContent = dayName(latest);
+      $("latest-top").textContent = dayName(latest) + (motions.some((m) => m.date === latest && m.minutesKind === "news") ? " (unofficial, from news reports)" : "");
+      // The City publishes votes about monthly, so say how current its data is
+      // and which later meetings were filled in from their minutes.
+      const cityLatest = data.city_latest || latest;
+      const updated = data.city_updated ? `, as of its update on ${dayName(data.city_updated)}` : "";
+      if (data.city_updated) $("city-updated").textContent = ` (last on ${dayName(data.city_updated)})`;
+      $("lag").textContent = latest > cityLatest
+        ? `The City adds new votes about once a month, and its data runs to ${dayName(cityLatest)}${updated}. Meetings since then, up to ${dayName(latest)}, are read from their published minutes and marked “From minutes” until the City catches up. Minutes don't say who was absent.`
+        : `The City adds new votes about once a month, so the latest meeting here is ${dayName(latest)}${updated}.`;
+      const fromNews = motions.filter((m) => m.minutesKind === "news");
+      if (fromNews.length) {
+        const days = [...new Set(fromNews.map((m) => m.date))].sort().map(dayName).join(", ");
+        $("lag").textContent += ` For budget days the City hasn't posted any record of yet (${days}), ${fromNews.length} votes are taken from a news outlet's vote tracker and marked “Unofficial: news report” until the City's own record replaces them.`;
+      }
+      const ck = data.check;
+      if (ck && ck.minutes_votes) {
+        $("lag").textContent += ck.missing
+          ? ` We also check the City's data against the minutes of every meeting this term: ${num(ck.missing)} of ${num(ck.minutes_votes)} recorded votes were missing from it, so they're added from the minutes and marked “Missing from City data”.`
+          : ` We also check the City's data against the minutes of every meeting this term, and all ${num(ck.minutes_votes)} recorded votes are in it.`;
+      }
+      // Meetings already held whose minutes the City hasn't posted yet: their
+      // votes are added automatically on the first daily run after they are.
+      const waiting = data.awaiting || [];
+      if (waiting.length) {
+        const p = $("awaiting");
+        p.append(`Not in yet: ${waiting.length === 1 ? "this meeting was" : `these ${waiting.length} meetings were`} held, but the City hasn't posted ${waiting.length === 1 ? "its" : "their"} minutes, so ${waiting.length === 1 ? "its" : "their"} votes will be added automatically once it does: `);
+        waiting.forEach(([date, type, url], i) => {
+          const a = document.createElement("a");
+          a.href = url; a.textContent = `${type}, ${dayName(date)}`;
+          p.append(a, i < waiting.length - 1 ? "; " : ".");
+        });
+        p.hidden = false;
+      }
+      const bind = (id, key, evt = "change") => $(id).addEventListener(evt, (e) => { state[key] = e.target.value; state.shown = 100; render(); });
+      bind("f-term", "term"); bind("f-meeting", "meeting"); bind("f-money", "money"); bind("f-q", "q", "input"); bind("f-their", "their");
+      $("clear").addEventListener("click", () => { state.picked = []; state.their = ""; $("f-their").value = ""; state.shown = 100; render(); });
+      $("more").addEventListener("click", () => { state.shown += 100; renderTable(filtered()); });
+      for (const b of $("m-mode").children) b.addEventListener("click", () => { state.mode = b.dataset.mode; renderMembers(inScope()); renderTable(filtered()); });
+      // Reset: nobody followed, no search, every motion in the term and meetings chosen, no highlight.
+      $("reset").addEventListener("click", () => {
+        Object.assign(state, { picked: [], their: "", q: "", money: "", mode: "no", shown: 100 });
+        $("f-their").value = ""; $("f-q").value = ""; $("f-money").value = "";
+        render();
+      });
+      // votes.html?member=Name (repeatable) opens with those members picked.
+      for (const n of new URLSearchParams(location.search).getAll("member")) {
+        const i = voters.indexOf(n);
+        if (i >= 0 && !state.picked.includes(i)) state.picked.push(i);
+      }
+      render();
+    })
+    .catch(() => { $("t-sub").textContent = "Couldn't load the data. Try reloading the page."; });
+})();
+</script>
+</body>
+</html>

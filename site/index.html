@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracking Calgary's cash</title>
+<meta name="description" content="What the City of Calgary commits to spend: its budget, the jobs it posts, the grants it gives and the council votes behind them.">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<main>
+  <header class="front-head">
+    <div class="masthead">
+      <div class="inner">
+        <a class="name" href="./">Tracking Our Cash</a>
+        <p class="motto">Where Calgary's money goes, from the City's own public records</p>
+      </div>
+      <div class="dateline"><span>Calgary edition · Free to read</span><span class="today"></span><span>Updated every morning</span></div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="./" aria-current="page">Front page</a><a href="jobs.html">City jobs</a><a href="staff.html">City staff</a><a href="budget.html">Budget</a><a href="grants.html">Grants</a><a href="votes.html">Council votes</a>
+    </nav>
+  </header>
+
+  <section class="banner" aria-labelledby="headline">
+    <div class="kicker" id="kicker">Council and the City's money</div>
+    <h1 id="headline">Where Calgary's money goes</h1>
+    <p class="deck" id="deck">What the City of Calgary commits to spend, collected from the City's own public data and updated every morning.</p>
+  </section>
+
+  <div class="front">
+    <article class="lead" aria-label="Lead story">
+      <div id="lead-body"><p>Loading the latest council votes…</p></div>
+      <a class="btn" href="votes.html">Every money vote, councillor by councillor</a>
+    </article>
+
+    <aside class="ledger" aria-labelledby="ledger-h">
+      <h2 id="ledger-h">The Ledger, This Morning.</h2>
+      <dl>
+        <div><dt id="l-op-label">Operating budget</dt><span class="dots" aria-hidden="true"></span><dd id="l-op">–</dd></div>
+        <div><dt id="l-cap-label">Capital budget</dt><span class="dots" aria-hidden="true"></span><dd id="l-cap">–</dd></div>
+        <div><dt id="l-gr-label">Grants</dt><span class="dots" aria-hidden="true"></span><dd id="l-gr">–</dd></div>
+        <div><dt id="l-fte-label">Budgeted staff (FTEs)</dt><span class="dots" aria-hidden="true"></span><dd id="l-fte">–</dd></div>
+        <div><dt id="l-pay-label">Payroll</dt><span class="dots" aria-hidden="true"></span><dd id="l-pay">–</dd></div>
+        <div><dt id="l-jobs-label">Job postings</dt><span class="dots" aria-hidden="true"></span><dd id="l-jobs">–</dd></div>
+        <div><dt>Money motions this term</dt><span class="dots" aria-hidden="true"></span><dd id="l-votes">–</dd></div>
+      </dl>
+      <div class="clip">
+        <span class="kicker">◆ Clip and keep ◆</span>
+        <p id="clip-text">Counting this term's council votes…</p>
+      </div>
+    </aside>
+
+    <aside class="watch" id="city-hall-news" data-mode="column" aria-label="Watching City Hall"></aside>
+  </div>
+
+  <div class="teasers">
+    <section aria-labelledby="t-jobs-h">
+      <div class="kicker">City jobs</div>
+      <h2 id="t-jobs-h">City job postings</h2>
+      <p id="t-jobs-p">Postings each year since tracking began in January 2024.</p>
+      <div class="ybars" id="t-jobs-bars"></div>
+      <a class="more" href="jobs.html">Continued on City jobs</a>
+    </section>
+    <section aria-labelledby="t-staff-h">
+      <div class="kicker">City staff</div>
+      <h2 id="t-staff-h">City staff and payroll</h2>
+      <p id="t-staff-p"></p>
+      <a class="more" href="staff.html">Continued on City staff</a>
+    </section>
+    <section aria-labelledby="t-budget-h">
+      <div class="kicker">Budget</div>
+      <h2 id="t-budget-h">The City budget</h2>
+      <p id="t-budget-p"></p>
+      <a class="more" href="budget.html">Continued on Budget</a>
+    </section>
+    <section aria-labelledby="t-grants-h">
+      <div class="kicker">Grants</div>
+      <h2 id="t-grants-h">City grants</h2>
+      <p id="t-grants-p"></p>
+      <a class="more" href="grants.html">Continued on Grants</a>
+    </section>
+  </div>
+
+  <section class="closecalls" aria-labelledby="cc-h">
+    <h2 id="cc-h">The close calls</h2>
+    <p class="sub" id="cc-sub">Council's latest money motions. Rows in rose would add spending.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Date</th><th scope="col">Moved by</th><th scope="col">Motion</th><th scope="col">Result</th><th scope="col" class="num">Yes–No</th></tr></thead>
+        <tbody id="cc-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>Collected from the City of Calgary's own public data and updated every morning. Data and code: <a href="https://github.com/TrackingOurCash/YYC">github.com/TrackingOurCash/YYC</a>.</p>
+    <p class="sources-link"><a href="sources.html">Sources: where every dataset on this site comes from →</a></p>
+  </footer>
+</main>
+
+<script src="assets/common.js"></script>
+<script src="assets/news.js" defer></script>
+<script>
+(() => {
+  const { $, el, money, num, yearColor } = YYC;
+  const get = (f) => fetch(`data/${f}`, { cache: "no-cache" }).then((r) => r.json());
+  const set = (id, text) => { const n = $(id); if (n) n.textContent = text; };
+  const longDay = (d) => new Date(d + "T12:00").toLocaleDateString("en-CA", { month: "long", day: "numeric" });
+  const shortDay = (d) => new Date(d + "T12:00").toLocaleDateString("en-CA", { month: "short", day: "numeric" });
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  // Council motions: "Councillor Ward's amendment to cut ..." becomes
+  // { by: "Ward", what: "cut ..." }; formal "That ..." motions keep their text.
+  function parse(text) {
+    const t = text.replace(/\s*\([^)]*\)/g, "").replace(/\s+/g, " ").trim().replace(/\.$/, "");
+    const m = t.match(/^(Councillor|Mayor) (.+?)['’]s (?:amendment|motion) to (.+)$/i);
+    if (m) return { title: m[1], by: m[2].split(" ").pop(), what: m[3], plain: true };
+    return { by: "", what: t.length > 170 ? t.slice(0, 167).replace(/\s+\S*$/, "") + "…" : t, plain: false };
+  }
+
+  get("votes.json").then((d) => {
+    const F = Object.fromEntries(d.fields.map((f, i) => [f, i]));
+    const types = d.meeting_types;
+    const term = d.motions.filter((m) => m[F.date] >= "2025-10-20" && / of Council$/.test(types[m[F.meeting_type]]) && m[F.mentions_money]);
+    const split = term.filter((m) => m[F.yes].length && m[F.no].length).length;
+    const adds = term.filter((m) => m[F.adds_spending]).length;
+    set("l-votes", num(term.length));
+    set("clip-text", "");
+    const clip = $("clip-text");
+    clip.append(`Of ${num(term.length)} council motions this term that mention money, `, el("b", {}, num(split)),
+      " had at least one councillor vote no, and ", el("b", {}, num(adds)), " voted to add spending.");
+    if (!term.length) return;
+
+    // The latest stretch of council money votes: ten days back from the last one.
+    const latest = term.reduce((a, m) => (m[F.date] > a ? m[F.date] : a), "");
+    const from = new Date(latest + "T12:00"); from.setDate(from.getDate() - 10);
+    const since = from.toISOString().slice(0, 10);
+    const recent = term.filter((m) => m[F.date] >= since).map((m) => ({
+      date: m[F.date], carried: !!m[F.carried], yes: m[F.yes].length, no: m[F.no].length,
+      amount: m[F.largest_amount] || 0, adds: !!m[F.adds_spending], ...parse(m[F.resolution]),
+    }));
+    const first = recent.reduce((a, m) => (m.date < a ? m.date : a), latest);
+    const close = recent.filter((m) => m.yes && m.no && Math.abs(m.yes - m.no) <= 1).length;
+    const byAmount = [...recent].sort((a, b) => b.amount - a.amount);
+    const stories = byAmount.filter((m) => m.plain && m.amount).slice(0, 5);
+
+    set("kicker", first === latest ? `Council · ${longDay(latest)}` : `Council · ${longDay(first)} to ${longDay(latest)}`);
+    const top = stories[0];
+    // A vote that adopts a whole budget outranks any single amendment.
+    const budget = term.filter((m) => m[F.date] >= since && /^Final vote approving .*budget/i.test(m[F.resolution]))
+      .sort((a, b) => b[F.date].localeCompare(a[F.date]))[0];
+    if (budget) {
+      const res = budget[F.resolution];
+      const span = (res.match(/\d{4}-\d{4}/) || ["four-year"])[0].replace("-", "–");
+      const rates = [...res.matchAll(/([\d.]+)% in (\d{4})/g)].map((r) => ({ pct: r[1], year: r[2] }));
+      const yes = budget[F.yes].length, no = budget[F.no].length;
+      const names = (ids) => ids.map((i) => d.voters[i].split(" ").pop()).join(", ");
+      set("kicker", `Council · ${longDay(budget[F.date])}`);
+      set("headline", rates.length
+        ? `Council ${budget[F.carried] ? "passes" : "rejects"} ${span} budget ${yes}–${no}: property tax up ${rates[0].pct}% in ${rates[0].year}`
+        : `Council ${budget[F.carried] ? "passes" : "rejects"} ${span} budget ${yes}–${no}`);
+      const later = rates.slice(1).map((r) => `${r.pct}% in ${r.year}`);
+      set("deck", `The municipal property tax increase is ${rates.length ? rates[0].pct + "% for " + rates[0].year : "set"}${later.length ? `, then ${later.slice(0, -1).join(", ")}${later.length > 1 ? " and " : ""}${later[later.length - 1]}` : ""}. ${close ? `${cap(num(close))} money ${close === 1 ? "vote was" : "votes were"} decided by a single vote along the way.` : ""}`);
+      const body = $("lead-body");
+      body.replaceChildren(
+        el("p", {}, `On ${longDay(budget[F.date])}, council ${budget[F.carried] ? "approved" : "rejected"} the amended ${span} budget ${yes}–${no}. Voting for: ${names(budget[F.yes])}. Voting against: ${names(budget[F.no])}.`),
+        ...(budget[F.minutes_kind] === "news" ? [el("p", {}, "These counts come from news reports until the City posts its minutes.")] : []));
+      const others = stories.map((m) => `On ${longDay(m.date)}, council voted ${m.yes}–${m.no} ${m.carried ? "for" : "against"} ${m.title} ${m.by}'s motion to ${m.what}.`).slice(0, 3);
+      if (others.length) body.append(el("p", {}, "Along the way: " + others.join(" ")));
+    } else if (top) {
+      // Headline: the motion up to its first comma, with the amount if that cut it off.
+      let what = top.what.split(", ")[0];
+      if (!what.includes("$")) what += ` (${money(top.amount)})`;
+      set("headline", top.carried ? `Council votes to ${what}, ${top.yes}–${top.no}` : `Council rejects bid to ${what}, ${top.yes}–${top.no}`);
+    } else {
+      set("headline", `Council decides ${num(recent.length)} money motions`);
+    }
+    if (!budget) set("deck", `${cap(num(recent.length))} money motions came to a vote${close ? `, and ${num(close)} ${close === 1 ? "was" : "were"} decided by a single vote` : ""}. Here is how the biggest ones went.`);
+
+    if (!budget) {
+    const body = $("lead-body");
+    body.replaceChildren();
+    const sentences = stories.map((m) => `On ${longDay(m.date)}, council voted ${m.yes}–${m.no} ${m.carried ? "for" : "against"} ${m.title} ${m.by}'s motion to ${m.what}.`);
+    if (!sentences.length) sentences.push(`Council voted on ${num(recent.length)} motions that mention money between ${longDay(first)} and ${longDay(latest)}.`);
+    for (let i = 0; i < sentences.length; i += 2) body.append(el("p", {}, sentences.slice(i, i + 2).join(" ")));
+    }
+
+    const rows = [...recent].sort((a, b) => (b.date.localeCompare(a.date)) || (b.amount - a.amount)).slice(0, 10);
+    set("cc-sub", `Council's money motions, ${shortDay(first)} to ${shortDay(latest)}. Rows in rose would add spending.`);
+    $("cc-body").replaceChildren(...rows.map((m) => {
+      const tr = el("tr", { className: m.adds ? "spend" : "" });
+      const what = el("td", {}, cap(m.what));
+      if (m.adds) what.append(el("span", { className: "spend-tag" }, "Adds spending"));
+      const res = el("td", { className: "res" }, m.carried ? "Carried" : "Lost");
+      if (m.carried) res.style.fontWeight = "700";
+      tr.append(el("td", { className: "date" }, shortDay(m.date)), el("td", {}, m.by || "–"), what, res, el("td", { className: "num" }, `${m.yes}–${m.no}`));
+      return tr;
+    }));
+  }).catch(() => set("lead-body", "Council votes could not be loaded."));
+
+  get("budget.json").then((rows) => {
+    const year = Math.max(...rows.filter((r) => r.fund === "operating" && r.status === "Approved").map((r) => r.year));
+    const pick = (fund) => rows.filter((r) => r.fund === fund && r.year === year && r.status === "Approved");
+    const total = (fund) => pick(fund).reduce((s, r) => s + r.amount, 0);
+    set("l-op-label", `Operating budget, ${year}`); set("l-op", money(total("operating")));
+    set("l-cap-label", `Capital budget, ${year}`); set("l-cap", money(total("capital")));
+    const units = {};
+    for (const r of pick("operating")) units[r.unit] = (units[r.unit] || 0) + r.amount;
+    const [a, b, c] = Object.entries(units).sort((x, y) => y[1] - x[1]);
+    set("t-budget-h", `Where the ${money(total("operating"))} operating budget goes`);
+    if (c) set("t-budget-p", `${a[0]} is the largest single unit in ${year} at ${money(a[1])}, ahead of ${b[0]} at ${money(b[1])} and ${c[0]} at ${money(c[1])}.`);
+  }).catch(() => {});
+
+  get("grants.json").then((d) => {
+    const year = new Date().getFullYear();
+    const rows = d.rows.filter((r) => r[3] === year);
+    const by = {};
+    for (const r of rows) by[r[0]] = (by[r[0]] || 0) + (r[6] || 0);
+    const total = Object.values(by).reduce((s, v) => s + v, 0);
+    const ranked = Object.entries(by).sort((x, y) => y[1] - x[1]);
+    const name = (o) => (/^\d+$/.test(String(o)) ? d.orgs[+o] : o);
+    set("l-gr-label", `Grants, ${year}`); set("l-gr", money(total));
+    set("t-grants-h", `${money(total)} in grants to ${num(ranked.length)} groups`);
+    if (ranked.length > 1) set("t-grants-p", `${name(ranked[0][0])} gets ${money(ranked[0][1])} of this year's Civic Partner and FCSS grants, ${Math.round(100 * ranked[0][1] / total)}% of the total. ${name(ranked[1][0])} is next at ${money(ranked[1][1])}.`);
+  }).catch(() => {});
+
+  get("workforce.json").then((d) => {
+    const b = d.budget, n = b.years.length - 1, h = d.history, last = h[h.length - 1];
+    const base = h.find((r) => r.year === last.year - 10) || h[0];
+    set("l-fte-label", `Budgeted staff (FTEs), ${b.years[n]}`); set("l-fte", num(b.total[n]));
+    set("l-pay-label", `Payroll, ${last.year}`); set("l-pay", money(last.payroll));
+    const up = (x, y) => Math.round(100 * (x - y) / y);
+    set("t-staff-h", `Payroll up ${up(last.payroll, base.payroll)}% in ten years; staff up ${up(last.combined, base.combined)}%`);
+    const diff = b.total[n] - b.total[n - 1];
+    set("t-staff-p", `Salaries, wages and benefits went from ${money(base.payroll)} in ${base.year} to ${money(last.payroll)} in ${last.year}. Budgeted positions ${diff >= 0 ? "rose" : "fell"} by ${num(Math.abs(diff))} in ${b.years[n]}, to ${num(b.total[n])}.`);
+  }).catch(() => {});
+
+  get("postings.json").then((all) => {
+    const byYear = {};
+    for (const p of all) { const y = p.first_seen.slice(0, 4); byYear[y] = (byYear[y] || 0) + 1; }
+    const years = Object.keys(byYear).sort().slice(-3);
+    const cur = years[years.length - 1];
+    set("l-jobs-label", `Job postings, ${cur}`); set("l-jobs", num(byYear[cur]));
+    set("t-jobs-h", `The City has posted ${num(byYear[cur])} jobs in ${cur}`);
+    const max = Math.max(...years.map((y) => byYear[y]));
+    $("t-jobs-bars").replaceChildren(...years.map((y) => {
+      const bar = el("i"); bar.style.width = `${(100 * byYear[y]) / max}%`; bar.style.setProperty("--c", yearColor(y));
+      const row = el("div"); row.append(el("span", {}, y), el("span", {}), el("span", {}, num(byYear[y])));
+      row.children[1].append(bar);
+      return row;
+    }));
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>

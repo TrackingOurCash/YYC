@@ -148,7 +148,28 @@
 
     set("kicker", first === latest ? `Council · ${longDay(latest)}` : `Council · ${longDay(first)} to ${longDay(latest)}`);
     const top = stories[0];
-    if (top) {
+    // A vote that adopts a whole budget outranks any single amendment.
+    const budget = term.filter((m) => m[F.date] >= since && /^Final vote approving .*budget/i.test(m[F.resolution]))
+      .sort((a, b) => b[F.date].localeCompare(a[F.date]))[0];
+    if (budget) {
+      const res = budget[F.resolution];
+      const span = (res.match(/\d{4}-\d{4}/) || ["four-year"])[0].replace("-", "–");
+      const rates = [...res.matchAll(/([\d.]+)% in (\d{4})/g)].map((r) => ({ pct: r[1], year: r[2] }));
+      const yes = budget[F.yes].length, no = budget[F.no].length;
+      const names = (ids) => ids.map((i) => d.voters[i].split(" ").pop()).join(", ");
+      set("kicker", `Council · ${longDay(budget[F.date])}`);
+      set("headline", rates.length
+        ? `Council ${budget[F.carried] ? "passes" : "rejects"} ${span} budget ${yes}–${no}: property tax up ${rates[0].pct}% in ${rates[0].year}`
+        : `Council ${budget[F.carried] ? "passes" : "rejects"} ${span} budget ${yes}–${no}`);
+      const later = rates.slice(1).map((r) => `${r.pct}% in ${r.year}`);
+      set("deck", `The municipal property tax increase is ${rates.length ? rates[0].pct + "% for " + rates[0].year : "set"}${later.length ? `, then ${later.slice(0, -1).join(", ")}${later.length > 1 ? " and " : ""}${later[later.length - 1]}` : ""}. ${close ? `${cap(num(close))} money ${close === 1 ? "vote was" : "votes were"} decided by a single vote along the way.` : ""}`);
+      const body = $("lead-body");
+      body.replaceChildren(
+        el("p", {}, `On ${longDay(budget[F.date])}, council ${budget[F.carried] ? "approved" : "rejected"} the amended ${span} budget ${yes}–${no}. Voting for: ${names(budget[F.yes])}. Voting against: ${names(budget[F.no])}.`),
+        ...(budget[F.minutes_kind] === "news" ? [el("p", {}, "These counts come from news reports until the City posts its minutes.")] : []));
+      const others = stories.map((m) => `On ${longDay(m.date)}, council voted ${m.yes}–${m.no} ${m.carried ? "for" : "against"} ${m.title} ${m.by}'s motion to ${m.what}.`).slice(0, 3);
+      if (others.length) body.append(el("p", {}, "Along the way: " + others.join(" ")));
+    } else if (top) {
       // Headline: the motion up to its first comma, with the amount if that cut it off.
       let what = top.what.split(", ")[0];
       if (!what.includes("$")) what += ` (${money(top.amount)})`;
@@ -156,13 +177,15 @@
     } else {
       set("headline", `Council decides ${num(recent.length)} money motions`);
     }
-    set("deck", `${cap(num(recent.length))} money motions came to a vote${close ? `, and ${num(close)} ${close === 1 ? "was" : "were"} decided by a single vote` : ""}. Here is how the biggest ones went.`);
+    if (!budget) set("deck", `${cap(num(recent.length))} money motions came to a vote${close ? `, and ${num(close)} ${close === 1 ? "was" : "were"} decided by a single vote` : ""}. Here is how the biggest ones went.`);
 
+    if (!budget) {
     const body = $("lead-body");
     body.replaceChildren();
     const sentences = stories.map((m) => `On ${longDay(m.date)}, council voted ${m.yes}–${m.no} ${m.carried ? "for" : "against"} ${m.title} ${m.by}'s motion to ${m.what}.`);
     if (!sentences.length) sentences.push(`Council voted on ${num(recent.length)} motions that mention money between ${longDay(first)} and ${longDay(latest)}.`);
     for (let i = 0; i < sentences.length; i += 2) body.append(el("p", {}, sentences.slice(i, i + 2).join(" ")));
+    }
 
     const rows = [...recent].sort((a, b) => (b.date.localeCompare(a.date)) || (b.amount - a.amount)).slice(0, 10);
     set("cc-sub", `Council's money motions, ${shortDay(first)} to ${shortDay(latest)}. Rows in rose would add spending.`);

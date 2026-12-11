@@ -1,4 +1,4 @@
-// "Watching City Hall" panel: dedicated City Hall news sources, each with a
+// "Watching City Hall" panel (a full panel, or one column on the front page): dedicated City Hall news sources, each with a
 // link preview. LiveWire Calgary and The Sprawl show their latest stories with
 // pictures (data/news.json, refreshed daily by collectors/news.py). The X
 // accounts use X's own timeline embed; if X shows nothing (it sometimes
@@ -13,6 +13,7 @@
     { key: "sprawl", name: "The Sprawl and Sprawlcast", url: "https://www.sprawlcalgary.com/sprawlcast", about: "Calgary's in-depth municipal journalism and podcast, including a council vote tracker." },
     { x: "AdamMacVicar", name: "Adam MacVicar", url: "https://x.com/AdamMacVicar", about: "Global News Calgary City Hall reporter." },
     { x: "KybrdWrrr", name: "@KybrdWrrr", url: "https://x.com/KybrdWrrr", about: "Posts on Calgary City Hall and council." },
+    { x: "PlainSightyyc", name: "@PlainSightyyc", url: "https://x.com/PlainSightyyc", about: "Watches Calgary City Hall." },
   ];
   const open = (a) => Object.assign(a, { target: "_blank", rel: "noopener" });
   const dark = () => {
@@ -90,7 +91,38 @@
     setTimeout(done, 8000);
   }
 
+  // Front page: one newspaper column. Latest headlines from both news sites,
+  // newest first, then plain links to the X accounts (no embeds).
+  function renderColumn(data) {
+    const sources = (data && data.sources) || {};
+    const items = SOURCES.filter((s) => !s.x).flatMap((s) => (sources[s.key] || []).map((it) => ({ ...it, src: s.key === "sprawl" ? "The Sprawl" : s.name })));
+    items.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    const list = el("div", { className: "watch-list" });
+    for (const it of items.slice(0, +box.dataset.items || 5)) {
+      const row = el("div", { className: "watch-item" });
+      row.append(el("span", { className: "src" }, [it.src, it.date ? dayName(it.date) : ""].filter(Boolean).join(" · ")), open(el("a", { href: it.url }, it.title)));
+      list.append(row);
+    }
+    if (!items.length) list.append(el("p", { className: "news-meta" }, "Headlines could not be loaded today."));
+    const x = el("div", { className: "watch-x" });
+    x.append(el("span", { className: "kicker" }, "Follow on X"));
+    const ul = el("ul");
+    for (const s of SOURCES.filter((s) => s.x)) {
+      const li = el("li");
+      li.append(open(el("a", { href: s.url }, `@${s.x}`)), " ", el("span", { className: "about" }, s.about));
+      ul.append(li);
+    }
+    x.append(ul);
+    const also = el("p", { className: "news-meta" });
+    also.append("Also: ", open(el("a", { href: "https://www.sprawlcalgary.com/sprawlcast" }, "Sprawlcast")), ", ", open(el("a", { href: "https://livewirecalgary.com/" }, "LiveWire Calgary")), ".");
+    x.append(also);
+    box.replaceChildren(el("h2", {}, "Watching City Hall"),
+      el("p", { className: "sub" }, "What independent local reporters filed" + (data && data.read_on ? `, as of ${dayName(data.read_on)}` : "")),
+      list, x);
+  }
+
   function render(data) {
+    if (box.dataset.mode === "column") return renderColumn(data);
     const sources = (data && data.sources) || {};
     const grid = el("div", { className: "news-grid" });
     for (const s of SOURCES) grid.append(s.x ? xCard(s) : newsCard(s, sources[s.key]));

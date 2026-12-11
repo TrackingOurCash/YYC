@@ -59,6 +59,7 @@ POSITIVE = [
     re.compile(rf"\bincreas\w*\b[^.;$]{{0,20}}{AMT}[^.;$]{{0,60}}\b(?:budget|funding|appropriation)\b", re.I),
     re.compile(r"\b(?:budget|funding) increase\b", re.I),
     re.compile(r"\badd\w*\s+(?:a\s+)?new\s+(?:investment|budget|funding)\b", re.I),
+    re.compile(rf"\badd(?:s|ed|ing)?\s+(?:an?\s+)?(?:additional\s+|extra\s+)?{AMT}", re.I),
     re.compile(r"\bapprov(?:e|es|ing|al)\b[^.;]{0,40}\b(?:\d{4}(?:-\d{4})? )?(?:Service Plans and Budgets|(?:operating|capital) budget(?: items)?|budget adjustments|adjustments to the \d{4}-\d{4} Service Plans)\b", re.I),
     re.compile(rf"{AMT}[^.;$]{{0,60}}\bfrom the\b[^.;$]{{0,60}}\b(?:Reserve|Account|surplus)\b", re.I),
     re.compile(rf"\b(?:funding|grant|budget) of {AMT}[^.;$]{{0,30}}\b(?:is|be|are)\s+(?:directed|allocated|provided|granted|approved|committed)\b", re.I),

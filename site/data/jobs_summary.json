@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-11",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3267,
-  "positions": 3654,
-  "permanent": 415,
-  "temporary": 398,
+  "postings": 3269,
+  "positions": 3656,
+  "permanent": 416,
+  "temporary": 399,
   "unknown_type": 2841,
-  "est_annual_cost": 182612972,
-  "with_pay": 1582
+  "est_annual_cost": 183045543,
+  "with_pay": 1585
  },
  "by_month": {
   "2024-01": {
@@ -170,8 +170,8 @@
    "permanent": 14,
    "temporary": 9,
    "unknown_type": 80,
-   "est_annual_cost": 6842528,
-   "with_pay": 59
+   "est_annual_cost": 7013368,
+   "with_pay": 60
   },
   "2025-09": {
    "postings": 88,
@@ -291,13 +291,13 @@
    "with_pay": 79
   },
   "2026-12": {
-   "postings": 24,
-   "positions": 40,
-   "permanent": 25,
-   "temporary": 15,
+   "postings": 26,
+   "positions": 42,
+   "permanent": 26,
+   "temporary": 16,
    "unknown_type": 0,
-   "est_annual_cost": 2781489,
-   "with_pay": 19
+   "est_annual_cost": 3043220,
+   "with_pay": 21
   }
  },
  "by_category": {
@@ -347,13 +347,13 @@
    "with_pay": 86
   },
   "Engineering and Geoscience": {
-   "postings": 156,
-   "positions": 165,
+   "postings": 157,
+   "positions": 166,
    "permanent": 46,
-   "temporary": 11,
+   "temporary": 12,
    "unknown_type": 108,
-   "est_annual_cost": 10486451,
-   "with_pay": 68
+   "est_annual_cost": 10828131,
+   "with_pay": 70
   },
   "Leisure Services": {
    "postings": 153,
@@ -383,13 +383,13 @@
    "with_pay": 44
   },
   "Trades": {
-   "postings": 108,
-   "positions": 116,
-   "permanent": 16,
+   "postings": 109,
+   "positions": 117,
+   "permanent": 17,
    "temporary": 5,
    "unknown_type": 95,
-   "est_annual_cost": 5165759,
-   "with_pay": 41
+   "est_annual_cost": 5256650,
+   "with_pay": 42
   },
   "Finance/Taxation": {
    "postings": 79,
@@ -606,8 +606,8 @@
    "permanent": 1,
    "temporary": 0,
    "unknown_type": 2841,
-   "est_annual_cost": 115704563,
-   "with_pay": 1180
+   "est_annual_cost": 115875403,
+   "with_pay": 1181
   },
   "Calgary Police Service": {
    "postings": 37,
@@ -646,13 +646,13 @@
    "with_pay": 25
   },
   "Mobility": {
-   "postings": 22,
-   "positions": 31,
+   "postings": 23,
+   "positions": 32,
    "permanent": 13,
-   "temporary": 18,
+   "temporary": 19,
    "unknown_type": 0,
-   "est_annual_cost": 3379486,
-   "with_pay": 21
+   "est_annual_cost": 3550326,
+   "with_pay": 22
   },
   "Capital Planning and Business Services": {
    "postings": 18,
@@ -843,6 +843,15 @@
    "est_annual_cost": 513381,
    "with_pay": 5
   },
+  "Parks and Open Spaces": {
+   "postings": 4,
+   "positions": 5,
+   "permanent": 1,
+   "temporary": 4,
+   "unknown_type": 0,
+   "est_annual_cost": 335890,
+   "with_pay": 4
+  },
   "Supply Management": {
    "postings": 4,
    "positions": 6,
@@ -922,15 +931,6 @@
    "temporary": 2,
    "unknown_type": 0,
    "est_annual_cost": 410738,
-   "with_pay": 3
-  },
-  "Parks and Open Spaces": {
-   "postings": 3,
-   "positions": 4,
-   "permanent": 0,
-   "temporary": 4,
-   "unknown_type": 0,
-   "est_annual_cost": 244999,
    "with_pay": 3
   },
   "Marketing & Communications": {

@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3269,
-  "positions": 3656,
-  "permanent": 416,
-  "temporary": 399,
+  "postings": 3274,
+  "positions": 3661,
+  "permanent": 419,
+  "temporary": 401,
   "unknown_type": 2841,
-  "est_annual_cost": 183045543,
-  "with_pay": 1585
+  "est_annual_cost": 183472539,
+  "with_pay": 1590
  },
  "by_month": {
   "2024-01": {
@@ -291,13 +291,13 @@
    "with_pay": 79
   },
   "2026-12": {
-   "postings": 26,
-   "positions": 42,
-   "permanent": 26,
-   "temporary": 16,
+   "postings": 31,
+   "positions": 47,
+   "permanent": 29,
+   "temporary": 18,
    "unknown_type": 0,
-   "est_annual_cost": 3043220,
-   "with_pay": 21
+   "est_annual_cost": 3470216,
+   "with_pay": 26
   }
  },
  "by_category": {
@@ -329,13 +329,13 @@
    "with_pay": 248
   },
   "Science/Technical": {
-   "postings": 215,
-   "positions": 232,
+   "postings": 216,
+   "positions": 233,
    "permanent": 17,
-   "temporary": 29,
+   "temporary": 30,
    "unknown_type": 186,
-   "est_annual_cost": 16048713,
-   "with_pay": 152
+   "est_annual_cost": 16090182,
+   "with_pay": 153
   },
   "Information Technology": {
    "postings": 170,
@@ -355,6 +355,15 @@
    "est_annual_cost": 10828131,
    "with_pay": 70
   },
+  "Labour/Operations Support": {
+   "postings": 154,
+   "positions": 255,
+   "permanent": 58,
+   "temporary": 73,
+   "unknown_type": 124,
+   "est_annual_cost": 13694892,
+   "with_pay": 79
+  },
   "Leisure Services": {
    "postings": 153,
    "positions": 184,
@@ -363,15 +372,6 @@
    "unknown_type": 120,
    "est_annual_cost": 6278076,
    "with_pay": 84
-  },
-  "Labour/Operations Support": {
-   "postings": 152,
-   "positions": 253,
-   "permanent": 56,
-   "temporary": 73,
-   "unknown_type": 124,
-   "est_annual_cost": 13510848,
-   "with_pay": 77
   },
   "Engineering Services": {
    "postings": 119,
@@ -410,13 +410,13 @@
    "with_pay": 21
   },
   "Accounting/Finance": {
-   "postings": 71,
-   "positions": 78,
+   "postings": 72,
+   "positions": 79,
    "permanent": 12,
-   "temporary": 14,
+   "temporary": 15,
    "unknown_type": 52,
-   "est_annual_cost": 5772910,
-   "with_pay": 51
+   "est_annual_cost": 5876122,
+   "with_pay": 52
   },
   "Planning": {
    "postings": 63,
@@ -562,6 +562,15 @@
    "est_annual_cost": 534544,
    "with_pay": 4
   },
+  "Operations": {
+   "postings": 3,
+   "positions": 3,
+   "permanent": 1,
+   "temporary": 0,
+   "unknown_type": 2,
+   "est_annual_cost": 98271,
+   "with_pay": 1
+  },
   "Supply Chain and Logistics": {
    "postings": 2,
    "positions": 2,
@@ -570,15 +579,6 @@
    "unknown_type": 2,
    "est_annual_cost": 240434,
    "with_pay": 2
-  },
-  "Operations": {
-   "postings": 2,
-   "positions": 2,
-   "permanent": 0,
-   "temporary": 0,
-   "unknown_type": 2,
-   "est_annual_cost": 0,
-   "with_pay": 0
   },
   "Public Relations / Marketing": {
    "postings": 2,
@@ -609,23 +609,23 @@
    "est_annual_cost": 115875403,
    "with_pay": 1181
   },
-  "Calgary Police Service": {
-   "postings": 37,
-   "positions": 57,
-   "permanent": 30,
-   "temporary": 27,
-   "unknown_type": 0,
-   "est_annual_cost": 4804241,
-   "with_pay": 32
-  },
   "Water Services": {
-   "postings": 36,
-   "positions": 133,
-   "permanent": 60,
+   "postings": 38,
+   "positions": 135,
+   "permanent": 62,
    "temporary": 73,
    "unknown_type": 0,
-   "est_annual_cost": 10871666,
-   "with_pay": 36
+   "est_annual_cost": 11055710,
+   "with_pay": 38
+  },
+  "Calgary Police Service": {
+   "postings": 38,
+   "positions": 58,
+   "permanent": 31,
+   "temporary": 27,
+   "unknown_type": 0,
+   "est_annual_cost": 4902512,
+   "with_pay": 33
   },
   "Recreation and Social Programs": {
    "postings": 35,
@@ -646,13 +646,13 @@
    "with_pay": 25
   },
   "Mobility": {
-   "postings": 23,
-   "positions": 32,
+   "postings": 24,
+   "positions": 33,
    "permanent": 13,
-   "temporary": 19,
+   "temporary": 20,
    "unknown_type": 0,
-   "est_annual_cost": 3550326,
-   "with_pay": 22
+   "est_annual_cost": 3591795,
+   "with_pay": 23
   },
   "Capital Planning and Business Services": {
    "postings": 18,
@@ -673,13 +673,13 @@
    "with_pay": 15
   },
   "Calgary Housing": {
-   "postings": 15,
-   "positions": 17,
+   "postings": 16,
+   "positions": 18,
    "permanent": 6,
-   "temporary": 11,
+   "temporary": 12,
    "unknown_type": 0,
-   "est_annual_cost": 1552856,
-   "with_pay": 14
+   "est_annual_cost": 1656068,
+   "with_pay": 15
   },
   "Finance": {
    "postings": 13,

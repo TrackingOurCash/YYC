@@ -1,7 +1,14 @@
 {
- "read_on": "2026-12-12",
+ "read_on": "2026-12-13",
  "sources": {
   "livewire": [
+   {
+    "title": "Calgary police budget: City council requests ongoing progress reports",
+    "url": "https://livewirecalgary.com/2026/12/12/calgary-police-budget-city-council-requests-ongoing-progress-reports/",
+    "date": "2026-12-12",
+    "summary": "When Calgary police Chief Katie McLellan was asked what citizens could expect from a significant boost to the service’s budget, she listed several expected areas of improvement. Now city council has requested a report…",
+    "image": "https://livewirecalgary.com/wp-content/uploads/2026/05/CPS-Stock-1024x683.jpg"
+   },
    {
     "title": "Alberta fast-tracks construction at 4 more Calgary schools",
     "url": "https://livewirecalgary.com/2026/12/11/alberta-fast-tracks-construction-at-4-more-calgary-schools/",
@@ -29,20 +36,21 @@
     "date": "2026-12-10",
     "summary": "Provincial officials targeted drug use in Calgary by launching a new facility designed to push people toward recovery through highlighting treatment pathways. Premier Danielle Smith joined members of the Calgary Police…",
     "image": "https://livewirecalgary.com/wp-content/uploads/2026/12/Recovery-Community-1-1024x683.jpg"
-   },
-   {
-    "title": "Calgary lifts water restrictions following recent pipe repair efforts",
-    "url": "https://livewirecalgary.com/2026/12/10/calgary-lifts-water-restrictions-following-recent-pipe-repair-efforts/",
-    "date": "2026-12-10",
-    "summary": "City officials lifted water restrictions Thursday morning, saying the Bearspaw South feeder main is back in service. Ryan Kidd, deputy director of water services at the City of Calgary, announced at a press conference…",
-    "image": "https://livewirecalgary.com/wp-content/uploads/2023/06/water-tap-calgary.png"
    }
   ],
   "sprawl": [
    {
+    "title": "How Calgary city council surprised me in the final budget week",
+    "url": "https://www.sprawlcalgary.com/how-calgary-city-council-surprised-me-this-week",
+    "date": "2026-12-12",
+    "summary": "A vote change from Farkas — and cuts to civic partners.",
+    "kind": "Story",
+    "image": "https://www.sprawlcalgary.com/assets/images/council_dec10_1500.jpg"
+   },
+   {
     "title": "See how Calgary city council voted on the budget for 2027 — 2030",
     "url": "https://www.sprawlcalgary.com/city-council-budget-2027-2030",
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "summary": "Police, transit, urban sprawl — and more.",
     "kind": "Story",
     "image": "https://www.sprawlcalgary.com/assets/images/CandidateTracker-Green.png"
@@ -70,14 +78,6 @@
     "summary": "‘ Stories provide the way toward conviviality.’",
     "kind": "Story",
     "image": "https://www.sprawlcalgary.com/assets/images/david_goa_table_1500.jpg"
-   },
-   {
-    "title": "My frustration at covering Calgary city hall as a journalist",
-    "url": "https://www.sprawlcalgary.com/calgary-city-hall-and-journalism",
-    "date": "2026-11-10",
-    "summary": "I want some basic facts. Is that so hard?",
-    "kind": "Story",
-    "image": "https://www.sprawlcalgary.com/assets/images/CityHall-01.png"
    }
   ]
  }

@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3274,
-  "positions": 3661,
-  "permanent": 419,
-  "temporary": 401,
+  "postings": 3278,
+  "positions": 3665,
+  "permanent": 422,
+  "temporary": 402,
   "unknown_type": 2841,
-  "est_annual_cost": 183472539,
-  "with_pay": 1590
+  "est_annual_cost": 183838344,
+  "with_pay": 1594
  },
  "by_month": {
   "2024-01": {
@@ -17,7 +17,7 @@
    "permanent": 0,
    "temporary": 0,
    "unknown_type": 73,
-   "est_annual_cost": 3972414,
+   "est_annual_cost": 3969867,
    "with_pay": 42
   },
   "2024-02": {
@@ -44,7 +44,7 @@
    "permanent": 1,
    "temporary": 3,
    "unknown_type": 134,
-   "est_annual_cost": 6999701,
+   "est_annual_cost": 6997154,
    "with_pay": 71
   },
   "2024-07": {
@@ -71,7 +71,7 @@
    "permanent": 1,
    "temporary": 2,
    "unknown_type": 97,
-   "est_annual_cost": 4797042,
+   "est_annual_cost": 4791948,
    "with_pay": 49
   },
   "2024-10": {
@@ -125,7 +125,7 @@
    "permanent": 12,
    "temporary": 4,
    "unknown_type": 146,
-   "est_annual_cost": 9040398,
+   "est_annual_cost": 9035304,
    "with_pay": 90
   },
   "2025-04": {
@@ -143,7 +143,7 @@
    "permanent": 7,
    "temporary": 2,
    "unknown_type": 88,
-   "est_annual_cost": 4936148,
+   "est_annual_cost": 4933601,
    "with_pay": 49
   },
   "2025-06": {
@@ -179,7 +179,7 @@
    "permanent": 42,
    "temporary": 15,
    "unknown_type": 67,
-   "est_annual_cost": 6515563,
+   "est_annual_cost": 6513016,
    "with_pay": 56
   },
   "2025-11": {
@@ -224,7 +224,7 @@
    "permanent": 25,
    "temporary": 19,
    "unknown_type": 79,
-   "est_annual_cost": 8617418,
+   "est_annual_cost": 8612324,
    "with_pay": 61
   },
   "2026-05": {
@@ -233,7 +233,7 @@
    "permanent": 32,
    "temporary": 17,
    "unknown_type": 61,
-   "est_annual_cost": 8957100,
+   "est_annual_cost": 8954553,
    "with_pay": 66
   },
   "2026-06": {
@@ -269,7 +269,7 @@
    "permanent": 0,
    "temporary": 1,
    "unknown_type": 137,
-   "est_annual_cost": 7171611,
+   "est_annual_cost": 7169064,
    "with_pay": 68
   },
   "2026-10": {
@@ -291,13 +291,13 @@
    "with_pay": 79
   },
   "2026-12": {
-   "postings": 31,
-   "positions": 47,
-   "permanent": 29,
-   "temporary": 18,
+   "postings": 35,
+   "positions": 51,
+   "permanent": 32,
+   "temporary": 19,
    "unknown_type": 0,
-   "est_annual_cost": 3470216,
-   "with_pay": 26
+   "est_annual_cost": 3866585,
+   "with_pay": 30
   }
  },
  "by_category": {
@@ -320,13 +320,13 @@
    "with_pay": 24
   },
   "Business/Customer Support": {
-   "postings": 395,
-   "positions": 434,
-   "permanent": 45,
+   "postings": 396,
+   "positions": 435,
+   "permanent": 46,
    "temporary": 88,
    "unknown_type": 301,
-   "est_annual_cost": 26800965,
-   "with_pay": 248
+   "est_annual_cost": 26894540,
+   "with_pay": 249
   },
   "Science/Technical": {
    "postings": 216,
@@ -347,13 +347,13 @@
    "with_pay": 86
   },
   "Engineering and Geoscience": {
-   "postings": 157,
-   "positions": 166,
-   "permanent": 46,
+   "postings": 158,
+   "positions": 167,
+   "permanent": 47,
    "temporary": 12,
    "unknown_type": 108,
-   "est_annual_cost": 10828131,
-   "with_pay": 70
+   "est_annual_cost": 10928310,
+   "with_pay": 71
   },
   "Labour/Operations Support": {
    "postings": 154,
@@ -379,17 +379,17 @@
    "permanent": 9,
    "temporary": 2,
    "unknown_type": 110,
-   "est_annual_cost": 6058621,
+   "est_annual_cost": 6040792,
    "with_pay": 44
   },
   "Trades": {
-   "postings": 109,
-   "positions": 117,
-   "permanent": 17,
+   "postings": 110,
+   "positions": 118,
+   "permanent": 18,
    "temporary": 5,
    "unknown_type": 95,
-   "est_annual_cost": 5256650,
-   "with_pay": 42
+   "est_annual_cost": 5363593,
+   "with_pay": 43
   },
   "Finance/Taxation": {
    "postings": 79,
@@ -401,13 +401,13 @@
    "with_pay": 38
   },
   "Human Resources": {
-   "postings": 74,
-   "positions": 75,
+   "postings": 75,
+   "positions": 76,
    "permanent": 2,
-   "temporary": 4,
+   "temporary": 5,
    "unknown_type": 69,
-   "est_annual_cost": 2382638,
-   "with_pay": 21
+   "est_annual_cost": 2465575,
+   "with_pay": 22
   },
   "Accounting/Finance": {
    "postings": 72,
@@ -606,26 +606,26 @@
    "permanent": 1,
    "temporary": 0,
    "unknown_type": 2841,
-   "est_annual_cost": 115875403,
+   "est_annual_cost": 115844839,
    "with_pay": 1181
   },
+  "Calgary Police Service": {
+   "postings": 39,
+   "positions": 59,
+   "permanent": 31,
+   "temporary": 28,
+   "unknown_type": 0,
+   "est_annual_cost": 4985449,
+   "with_pay": 34
+  },
   "Water Services": {
-   "postings": 38,
-   "positions": 135,
-   "permanent": 62,
+   "postings": 39,
+   "positions": 136,
+   "permanent": 63,
    "temporary": 73,
    "unknown_type": 0,
-   "est_annual_cost": 11055710,
-   "with_pay": 38
-  },
-  "Calgary Police Service": {
-   "postings": 38,
-   "positions": 58,
-   "permanent": 31,
-   "temporary": 27,
-   "unknown_type": 0,
-   "est_annual_cost": 4902512,
-   "with_pay": 33
+   "est_annual_cost": 11162653,
+   "with_pay": 39
   },
   "Recreation and Social Programs": {
    "postings": 35,
@@ -654,6 +654,15 @@
    "est_annual_cost": 3591795,
    "with_pay": 23
   },
+  "Project Development": {
+   "postings": 18,
+   "positions": 21,
+   "permanent": 17,
+   "temporary": 4,
+   "unknown_type": 0,
+   "est_annual_cost": 2482524,
+   "with_pay": 16
+  },
   "Capital Planning and Business Services": {
    "postings": 18,
    "positions": 24,
@@ -662,15 +671,6 @@
    "unknown_type": 0,
    "est_annual_cost": 2382878,
    "with_pay": 17
-  },
-  "Project Development": {
-   "postings": 17,
-   "positions": 20,
-   "permanent": 16,
-   "temporary": 4,
-   "unknown_type": 0,
-   "est_annual_cost": 2369610,
-   "with_pay": 15
   },
   "Calgary Housing": {
    "postings": 16,
@@ -690,6 +690,15 @@
    "est_annual_cost": 1742503,
    "with_pay": 13
   },
+  "Occupational Health & Safety": {
+   "postings": 11,
+   "positions": 20,
+   "permanent": 8,
+   "temporary": 12,
+   "unknown_type": 0,
+   "est_annual_cost": 2081155,
+   "with_pay": 11
+  },
   "Human Resources": {
    "postings": 11,
    "positions": 17,
@@ -707,15 +716,6 @@
    "unknown_type": 0,
    "est_annual_cost": 1263027,
    "with_pay": 11
-  },
-  "Occupational Health & Safety": {
-   "postings": 10,
-   "positions": 19,
-   "permanent": 7,
-   "temporary": 12,
-   "unknown_type": 0,
-   "est_annual_cost": 1987580,
-   "with_pay": 10
   },
   "Parks & Open Spaces": {
    "postings": 10,

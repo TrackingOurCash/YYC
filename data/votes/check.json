@@ -1,14 +1,14 @@
 {
  "city_latest": "2026-11-17",
  "meetings": 66,
- "minutes_votes": 764,
+ "minutes_votes": 907,
  "matched": 760,
- "missing": 4,
+ "missing": 147,
  "missing_by_meeting": [
   {
    "date": "2026-11-10",
    "meeting": "Regular Meeting of Council",
-   "votes": 4
+   "votes": 147
   }
  ]
 }

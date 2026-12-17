@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3278,
-  "positions": 3665,
-  "permanent": 422,
+  "postings": 3279,
+  "positions": 3666,
+  "permanent": 423,
   "temporary": 402,
   "unknown_type": 2841,
-  "est_annual_cost": 183838344,
-  "with_pay": 1594
+  "est_annual_cost": 183994128,
+  "with_pay": 1595
  },
  "by_month": {
   "2024-01": {
@@ -291,13 +291,13 @@
    "with_pay": 79
   },
   "2026-12": {
-   "postings": 35,
-   "positions": 51,
-   "permanent": 32,
+   "postings": 36,
+   "positions": 52,
+   "permanent": 33,
    "temporary": 19,
    "unknown_type": 0,
-   "est_annual_cost": 3866585,
-   "with_pay": 30
+   "est_annual_cost": 4022369,
+   "with_pay": 31
   }
  },
  "by_category": {
@@ -347,13 +347,13 @@
    "with_pay": 86
   },
   "Engineering and Geoscience": {
-   "postings": 158,
-   "positions": 167,
-   "permanent": 47,
+   "postings": 159,
+   "positions": 168,
+   "permanent": 48,
    "temporary": 12,
    "unknown_type": 108,
-   "est_annual_cost": 10928310,
-   "with_pay": 71
+   "est_annual_cost": 11084094,
+   "with_pay": 72
   },
   "Labour/Operations Support": {
    "postings": 154,
@@ -735,6 +735,15 @@
    "est_annual_cost": 2650220,
    "with_pay": 10
   },
+  "Fleet and Inventory": {
+   "postings": 9,
+   "positions": 15,
+   "permanent": 7,
+   "temporary": 8,
+   "unknown_type": 0,
+   "est_annual_cost": 1200730,
+   "with_pay": 8
+  },
   "Climate and Environment": {
    "postings": 9,
    "positions": 9,
@@ -743,15 +752,6 @@
    "unknown_type": 0,
    "est_annual_cost": 1158346,
    "with_pay": 9
-  },
-  "Fleet and Inventory": {
-   "postings": 8,
-   "positions": 14,
-   "permanent": 6,
-   "temporary": 8,
-   "unknown_type": 0,
-   "est_annual_cost": 1044946,
-   "with_pay": 7
   },
   "Emergency Management & Community Safety": {
    "postings": 8,

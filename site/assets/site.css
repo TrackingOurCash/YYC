@@ -441,3 +441,13 @@ footer { border-top: 3px double var(--ink); padding-top: 12px; }
   .teasers > section:nth-child(2) { padding-right: 0; }
 }
 header.front-head { border-bottom: 0; margin-bottom: 0; }
+
+/* Special report strip on the front page */
+.special { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 22px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--ink); }
+.special img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); }
+.special h2 { font-size: 28px; line-height: 1.12; margin: 6px 0 8px; }
+.special h2 a { color: var(--ink); text-decoration: none; }
+.special h2 a:hover { text-decoration: underline; }
+.special p { margin: 0 0 12px; }
+.special .more { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+@media (max-width: 700px) { .special { grid-template-columns: minmax(0, 1fr); } }

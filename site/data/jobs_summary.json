@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3279,
-  "positions": 3666,
-  "permanent": 423,
-  "temporary": 402,
+  "postings": 3282,
+  "positions": 3676,
+  "permanent": 432,
+  "temporary": 403,
   "unknown_type": 2841,
-  "est_annual_cost": 183994128,
-  "with_pay": 1595
+  "est_annual_cost": 184849993,
+  "with_pay": 1598
  },
  "by_month": {
   "2024-01": {
@@ -291,13 +291,13 @@
    "with_pay": 79
   },
   "2026-12": {
-   "postings": 36,
-   "positions": 52,
-   "permanent": 33,
-   "temporary": 19,
+   "postings": 39,
+   "positions": 62,
+   "permanent": 42,
+   "temporary": 20,
    "unknown_type": 0,
-   "est_annual_cost": 4022369,
-   "with_pay": 31
+   "est_annual_cost": 4878234,
+   "with_pay": 34
   }
  },
  "by_category": {
@@ -320,13 +320,13 @@
    "with_pay": 24
   },
   "Business/Customer Support": {
-   "postings": 396,
-   "positions": 435,
+   "postings": 397,
+   "positions": 436,
    "permanent": 46,
-   "temporary": 88,
+   "temporary": 89,
    "unknown_type": 301,
-   "est_annual_cost": 26894540,
-   "with_pay": 249
+   "est_annual_cost": 26997752,
+   "with_pay": 250
   },
   "Science/Technical": {
    "postings": 216,
@@ -347,22 +347,22 @@
    "with_pay": 86
   },
   "Engineering and Geoscience": {
-   "postings": 159,
-   "positions": 168,
-   "permanent": 48,
+   "postings": 160,
+   "positions": 169,
+   "permanent": 49,
    "temporary": 12,
    "unknown_type": 108,
-   "est_annual_cost": 11084094,
-   "with_pay": 72
+   "est_annual_cost": 11254934,
+   "with_pay": 73
   },
   "Labour/Operations Support": {
-   "postings": 154,
-   "positions": 255,
-   "permanent": 58,
+   "postings": 155,
+   "positions": 263,
+   "permanent": 66,
    "temporary": 73,
    "unknown_type": 124,
-   "est_annual_cost": 13694892,
-   "with_pay": 79
+   "est_annual_cost": 14276705,
+   "with_pay": 80
   },
   "Leisure Services": {
    "postings": 153,
@@ -609,6 +609,15 @@
    "est_annual_cost": 115844839,
    "with_pay": 1181
   },
+  "Water Services": {
+   "postings": 40,
+   "positions": 144,
+   "permanent": 71,
+   "temporary": 73,
+   "unknown_type": 0,
+   "est_annual_cost": 11744466,
+   "with_pay": 40
+  },
   "Calgary Police Service": {
    "postings": 39,
    "positions": 59,
@@ -617,15 +626,6 @@
    "unknown_type": 0,
    "est_annual_cost": 4985449,
    "with_pay": 34
-  },
-  "Water Services": {
-   "postings": 39,
-   "positions": 136,
-   "permanent": 63,
-   "temporary": 73,
-   "unknown_type": 0,
-   "est_annual_cost": 11162653,
-   "with_pay": 39
   },
   "Recreation and Social Programs": {
    "postings": 35,
@@ -637,13 +637,13 @@
    "with_pay": 35
   },
   "Calgary Transit": {
-   "postings": 25,
-   "positions": 29,
-   "permanent": 20,
+   "postings": 26,
+   "positions": 30,
+   "permanent": 21,
    "temporary": 9,
    "unknown_type": 0,
-   "est_annual_cost": 3136270,
-   "with_pay": 25
+   "est_annual_cost": 3307110,
+   "with_pay": 26
   },
   "Mobility": {
    "postings": 24,
@@ -717,6 +717,15 @@
    "est_annual_cost": 1263027,
    "with_pay": 11
   },
+  "Fleet and Inventory": {
+   "postings": 10,
+   "positions": 16,
+   "permanent": 7,
+   "temporary": 9,
+   "unknown_type": 0,
+   "est_annual_cost": 1303942,
+   "with_pay": 9
+  },
   "Parks & Open Spaces": {
    "postings": 10,
    "positions": 15,
@@ -734,15 +743,6 @@
    "unknown_type": 0,
    "est_annual_cost": 2650220,
    "with_pay": 10
-  },
-  "Fleet and Inventory": {
-   "postings": 9,
-   "positions": 15,
-   "permanent": 7,
-   "temporary": 8,
-   "unknown_type": 0,
-   "est_annual_cost": 1200730,
-   "with_pay": 8
   },
   "Climate and Environment": {
    "postings": 9,

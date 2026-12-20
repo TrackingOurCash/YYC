@@ -1,5 +1,5 @@
 {
- "read_on": "2026-12-19",
+ "read_on": "2026-12-20",
  "sources": {
   "livewire": [
    {
@@ -40,6 +40,22 @@
   ],
   "sprawl": [
    {
+    "title": "About that late-night ruckus at Calgary city hall",
+    "url": "https://www.sprawlcalgary.com/about-that-late-night-budget-ruckus-at-calgary-city-hall",
+    "date": "2026-12-19",
+    "summary": "Closing out 2026 with a joyous clamour.",
+    "kind": "Story",
+    "image": "https://www.sprawlcalgary.com/assets/images/Thank-you-Calgary-no-text-2-12.20.24.jpg"
+   },
+   {
+    "title": "Curious Calgary: The Ogden Shops",
+    "url": "https://www.sprawlcalgary.com/the-ogden-shops",
+    "date": "2026-12-19",
+    "summary": "A place for a new railyard.",
+    "kind": "Story",
+    "image": "https://www.sprawlcalgary.com/assets/images/23_ogdenshops_5_1400.png"
+   },
+   {
     "title": "How Calgary city council surprised me in the final budget week",
     "url": "https://www.sprawlcalgary.com/how-calgary-city-council-surprised-me-this-week",
     "date": "2026-12-12",
@@ -62,22 +78,6 @@
     "summary": "Support local journalism, get a sweet tote.",
     "kind": "Story",
     "image": "https://www.sprawlcalgary.com/assets/images/main_tote_1500.jpg"
-   },
-   {
-    "title": "Welcome to the Calgary city council permameeting",
-    "url": "https://www.sprawlcalgary.com/budget-marathon-calgary-city-council",
-    "date": "2026-12-03",
-    "summary": "It goes on and on. But is this sustainable?",
-    "kind": "Story",
-    "image": "https://www.sprawlcalgary.com/assets/images/permameeting_1500.jpg"
-   },
-   {
-    "title": "The gifts of story: A conversation with David Goa",
-    "url": "https://www.sprawlcalgary.com/in-conversation-with-david-goa",
-    "date": "2026-11-21",
-    "summary": "‘ Stories provide the way toward conviviality.’",
-    "kind": "Story",
-    "image": "https://www.sprawlcalgary.com/assets/images/david_goa_table_1500.jpg"
    }
   ]
  }

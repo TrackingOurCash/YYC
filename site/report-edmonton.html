@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Special report: Calgary vs Edmonton payroll</title>
+<meta name="description" content="Fact check of a viral Calgary vs Edmonton payroll graphic, checked against both cities' 2025 financial reports and budgets, with what each city runs in-house.">
+<meta property="og:title" content="Special report: Edmonton's payroll isn't $1.1 billion. It's $2.07 billion.">
+<meta property="og:description" content="A viral Calgary vs Edmonton payroll table gets Calgary right and Edmonton wrong. Checked against both cities' 2025 reports.">
+<meta property="og:image" content="https://trackingourcash.github.io/YYC/assets/reports/edmonton-vs-calgary-1600.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<style>
+  :root { --cgy: #b3263a; --edm: #2e6f8e; }
+  :root[data-theme="dark"] { --cgy: #e5687a; --edm: #6fb4d6; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cgy: #e5687a; --edm: #6fb4d6; } }
+  .report { max-width: 1080px; margin: 0 auto; }
+  .stamp { display: inline-block; border: 2px solid var(--cgy); color: var(--cgy); padding: 2px 10px; font-weight: 700; }
+  .banner h1 s { text-decoration-thickness: 4px; text-decoration-color: var(--cgy); color: var(--muted); }
+  figure.graphic { margin: 24px 0 8px; }
+  figure.graphic img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); }
+  figure.graphic figcaption { font-style: italic; font-size: 14px; color: var(--muted); margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 3px double var(--ink); margin-top: 28px; }
+  .cols > section { padding: 20px 22px 8px; min-width: 0; }
+  .cols > section:first-child { padding-left: 0; }
+  .cols > section:last-child { padding-right: 0; border-left: 1px solid var(--ink); }
+  .report h2 { font-size: 26px; margin-top: 28px; }
+  .cols h2 { margin-top: 0; }
+  .report p, .report li { font-size: 17px; }
+  .verdict { font-weight: 700; white-space: nowrap; }
+  .v-bad { color: var(--cgy); }
+  .v-ok, .v-close { color: var(--edm); }
+  td.was { color: var(--muted); }
+  td.was.bad { text-decoration: line-through; text-decoration-color: var(--cgy); text-decoration-thickness: 2px; }
+  .cg { color: var(--cgy); font-weight: 700; }
+  .ed { color: var(--edm); font-weight: 700; }
+  .per { display: grid; gap: 8px; margin: 12px 0; }
+  .per div { display: grid; grid-template-columns: 11em minmax(0, 1fr) 3em; gap: 10px; align-items: center; }
+  .per i { display: block; height: 22px; background: var(--c); }
+  .per b { text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 760px) {
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    .cols > section { padding: 18px 0; }
+    .cols > section:last-child { border-left: 0; border-top: 1px solid var(--ink); }
+    .per div { grid-template-columns: 8em minmax(0, 1fr) 3em; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="masthead small">
+      <div class="inner"><a class="name" href="./">Tracking Our Cash</a></div>
+      <div class="dateline"><span>Calgary edition</span><span class="today"></span><span><a href="https://trackingourcash.github.io/">More from Tracking Our Cash</a></span></div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="./">Front page</a><a href="jobs.html">City jobs</a><a href="staff.html">City staff</a><a href="budget.html">Budget</a><a href="grants.html">Grants</a><a href="votes.html">Council votes</a>
+    </nav>
+  </header>
+
+  <article class="report">
+    <section class="banner" aria-labelledby="headline">
+      <div class="kicker"><span class="stamp">Special report</span> · Fact check · December 2026</div>
+      <h1 id="headline">Edmonton's payroll isn't <s>$1.1 billion</s>. It's $2.07 billion.</h1>
+      <p class="deck">A Calgary vs Edmonton table going around on X gets Calgary right and Edmonton wrong. Both cities spend about half their budget on staff, and Edmonton has slightly more city staff per resident.</p>
+    </section>
+
+    <figure class="graphic">
+      <a href="assets/reports/edmonton-vs-calgary.png"><img src="assets/reports/edmonton-vs-calgary-1600.jpg" width="1600" height="900" alt="Fact check card. Edmonton's city payroll isn't $1.1 billion, it's $2.07 billion. The graphic's Calgary figures, $2.7 billion and 51.7% of spending, are right. Its Edmonton figures, about $1.1 billion, 28% of spending and $73,000 per full-time job, are wrong: the official figures are $2.07 billion, 51.3% and about $124,000 to $132,000. Calgary has 11.9 city staff per 1,000 residents and Edmonton 12.7."></a>
+      <figcaption><span>The fact-check card, sized for sharing. Select it for the full-size image.</span><span>Staff counts: Calgary actual, Edmonton budgeted.</span></figcaption>
+    </figure>
+
+    <h2>Line by line</h2>
+    <p class="sub">The graphic's figures beside each city's own 2025 numbers.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Claim</th><th scope="col" class="num">Graphic said</th><th scope="col">Official 2025 figure</th><th scope="col">Verdict</th></tr></thead>
+        <tbody>
+          <tr><td class="cg">Calgary payroll</td><td class="num was">$2.7B</td><td>$2.78B</td><td class="verdict v-ok">Accurate</td></tr>
+          <tr><td class="cg">Calgary payroll share of spending</td><td class="num was">51.7%</td><td>51.7% ($2.78B of $5.37B)</td><td class="verdict v-ok">Accurate</td></tr>
+          <tr><td class="cg">Calgary full-time positions</td><td class="num was">~19,400</td><td>19,723 (18,620 City + 1,103 related authorities)</td><td class="verdict v-close">Close</td></tr>
+          <tr><td class="cg">Calgary payroll per position</td><td class="num was">~$139K</td><td>~$141K</td><td class="verdict v-close">Close</td></tr>
+          <tr><td class="ed">Edmonton payroll</td><td class="num was bad">~$1.1B</td><td>$2.07B salaries, wages and benefits ($1.95B in the tax-supported budget)</td><td class="verdict v-bad">Wrong</td></tr>
+          <tr><td class="ed">Edmonton payroll share of spending</td><td class="num was bad">~28%</td><td>51.3% of $4.04B (50.6% of the tax-supported budget)</td><td class="verdict v-bad">Wrong</td></tr>
+          <tr><td class="ed">Edmonton full-time positions</td><td class="num was">~15,000</td><td>15,704 budgeted</td><td class="verdict v-close">Close</td></tr>
+          <tr><td class="ed">Edmonton payroll per position</td><td class="num was bad">~$73K</td><td>~$124K to $132K</td><td class="verdict v-bad">Wrong</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub">The graphic looks like a screenshot of a chatbot answer. The $1.1 billion and 28% figures don't appear in any City of Edmonton report we could find.</p>
+
+    <div class="cols">
+      <section aria-labelledby="per-h">
+        <h2 id="per-h">Staff per 1,000 residents</h2>
+        <div class="per">
+          <div><span>Calgary</span><i style="--c:var(--cgy);width:85%"></i><b>11.9</b></div>
+          <div><span>Calgary without water</span><i style="--c:var(--cgy);width:79%"></i><b>11.1</b></div>
+          <div><span>Edmonton</span><i style="--c:var(--edm);width:91%"></i><b>12.7</b></div>
+        </div>
+        <p>Even with its water utility taken out, Calgary has slightly fewer city staff per resident than Edmonton. Payroll per resident is close: about <span class="cg">$1,780</span> in Calgary and <span class="ed">$1,675</span> in Edmonton. Total spending per resident is about <span class="cg">$3,450</span> and <span class="ed">$3,270</span>.</p>
+        <p class="sub">Calgary's rate is the City's own figure from its 2025 annual report. "Without water" removes Water Services and Utilities Delivery (1,316 positions). Edmonton's is 15,704 budgeted positions over a 2025 population of 1,238,295.</p>
+      </section>
+      <section aria-labelledby="why-h">
+        <h2 id="why-h">Why Calgary's payroll is bigger</h2>
+        <ul>
+          <li><strong>More people.</strong> Calgary has about 320,000 more residents, so police, transit and fire are larger.</li>
+          <li><strong>Water stays at City Hall.</strong> Calgary runs its own water, wastewater and stormwater, with about 1,300 staff. Edmonton's are run by EPCOR, a company the City of Edmonton owns, so they're off the city's payroll. Drainage moved to EPCOR in 2017.</li>
+          <li><strong>Garbage is mixed in both.</strong> Calgary collects with its own crews; a private operator has sorted its blue-cart recycling since 2024. Edmonton runs waste as a separate city utility, with about half of curbside pickup and most processing contracted out.</li>
+          <li><strong>Electricity is the same.</strong> Calgary owns ENMAX and Edmonton owns EPCOR. Neither company's staff count as city staff.</li>
+        </ul>
+      </section>
+    </div>
+
+    <h2>Service by service</h2>
+    <p class="sub">2025 budgeted full-time positions from each city's budget book.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Service</th><th scope="col" class="num">Calgary</th><th scope="col" class="num">Edmonton</th><th scope="col">Who delivers it</th></tr></thead>
+        <tbody>
+          <tr><td>Police</td><td class="num">3,209</td><td class="num">3,041</td><td>Both in-house</td></tr>
+          <tr><td>Transit</td><td class="num">3,257</td><td class="num">2,438</td><td>Both in-house</td></tr>
+          <tr><td>Fire</td><td class="num">1,799</td><td class="num">1,355</td><td>Both in-house</td></tr>
+          <tr><td>Parks and roads</td><td class="num">1,579</td><td class="num">1,642</td><td>Both in-house (Calgary: Parks &amp; Open Spaces and Mobility)</td></tr>
+          <tr><td>Water, wastewater, stormwater</td><td class="num">1,316</td><td class="num">0</td><td>Calgary in-house; Edmonton through city-owned EPCOR</td></tr>
+          <tr><td>Garbage and recycling</td><td class="num">605</td><td class="num">Separate utility</td><td>Calgary in-house, sorting contracted; Edmonton city utility, about half of curbside contracted</td></tr>
+          <tr><td>Electricity</td><td class="num">0</td><td class="num">0</td><td>City-owned companies: ENMAX and EPCOR</td></tr>
+          <tr><td><strong>All city staff</strong></td><td class="num"><strong>18,620</strong></td><td class="num"><strong>15,704</strong></td><td>Calgary actual, Edmonton budgeted</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>The verdict</h2>
+    <p>The graphic is <strong>misleading</strong>. Its Calgary numbers are right, but it understates Edmonton's payroll by about $970 million, which makes Edmonton look half as costly per employee. On the city's own numbers, the two cities spend the same share of their budgets on staff. Calgary's larger payroll comes mostly from its larger population and from running water in-house.</p>
+  </article>
+
+  <footer>
+    <p><strong>Sources</strong> (checked December 7, 2026)</p>
+    <ul>
+      <li>City of Calgary <a href="https://www.calgary.ca/content/dam/www/cfod/finance/documents/2025-Annual-Financial-Report.pdf">2025 Annual Financial Report</a>: total expenses, payroll, positions, staff per 1,000, ENMAX.</li>
+      <li>City of Calgary <a href="https://www.calgary.ca/content/dam/www/cfod/finance/documents/plans-budgets-and-financial-reports/2023-2026-service-plans-budgets/2026-budget-as-approved-dec-3-2025.pdf">2026 budget as approved</a>: positions by business unit.</li>
+      <li>City of Edmonton <a href="https://www.edmonton.ca/sites/default/files/public-files/documents/financial-annual-report-financial-statements-2025-compressed.pdf">2025 financial statements</a>: total expenses, salaries, wages and benefits, EPCOR.</li>
+      <li>City of Edmonton <a href="https://www.edmonton.ca/sites/default/files/public-files/documents/financial-annual-report-2025-compressed_0.pdf">2025 annual report</a>: population, Waste Services utility.</li>
+      <li>City of Edmonton <a href="https://www.edmonton.ca/sites/default/files/public-files/documents/2026-approved-operating-budget-april.pdf">2026 approved operating budget</a>: personnel costs and positions by branch.</li>
+      <li>City of Edmonton <a href="https://www.gov.edmonton.ab.ca/sites/default/files/public-files/assets/PDF/2023-2024-Waste-Services-Utility-Rate-Filing.pdf">Waste Services 2023–2024 rate filing</a>: contracted collection and processing.</li>
+      <li><a href="https://www.watercanada.net/?p=30270">Edmonton council transfers drainage utility to EPCOR</a> (2017) and Calgary's <a href="https://newsroom.calgary.ca/new-sorting-facility-for-city-of-calgary-recycling-program/">new recycling sorting facility</a> (2024).</li>
+    </ul>
+    <p>This report is a one-time check, not updated daily. Code: <a href="https://github.com/TrackingOurCash/YYC">github.com/TrackingOurCash/YYC</a>.</p>
+    <p class="sources-link"><a href="sources.html">Sources: where every dataset on this site comes from →</a></p>
+  </footer>
+</main>
+</body>
+</html>

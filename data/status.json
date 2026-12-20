@@ -1,17 +1,17 @@
 {
  "budget": {
-  "failing_since": "2026-12-20",
-  "fails_in_row": 1,
-  "last_error": "requests.exceptions.HTTPError: 503 Server Error: Service Temporarily Unavailable for url: https://data.calgary.ca/resource/fqax-i3nz.json?%24limit=50000&%24offset=0&%24order=%3Aid",
-  "last_ok": "2026-12-19",
+  "failing_since": null,
+  "fails_in_row": 0,
+  "last_error": "",
+  "last_ok": "2026-12-20",
   "last_run": "2026-12-20",
   "title": "Budget (Open Calgary)"
  },
  "compensation": {
-  "failing_since": "2026-12-20",
-  "fails_in_row": 1,
-  "last_error": "requests.exceptions.HTTPError: 503 Server Error: Service Temporarily Unavailable for url: https://data.calgary.ca/resource/9bze-mzx6.json?%24limit=50000&%24offset=0&%24order=%3Aid",
-  "last_ok": "2026-12-19",
+  "failing_since": null,
+  "fails_in_row": 0,
+  "last_error": "",
+  "last_ok": "2026-12-20",
   "last_run": "2026-12-20",
   "title": "Salary list (Open Calgary)"
  },
@@ -35,8 +35,8 @@
   "failing_since": null,
   "fails_in_row": 0,
   "last_error": "",
-  "last_ok": "2026-12-19",
-  "last_run": "2026-12-19",
+  "last_ok": "2026-12-20",
+  "last_run": "2026-12-20",
   "title": "City job postings"
  },
  "news": {
@@ -48,10 +48,10 @@
   "title": "City Hall news headlines"
  },
  "votes": {
-  "failing_since": "2026-12-20",
-  "fails_in_row": 1,
-  "last_error": "requests.exceptions.HTTPError: 503 Server Error: Service Temporarily Unavailable for url: https://data.calgary.ca/resource/ruq3-99hx.json?%24limit=50000&%24offset=0&%24order=%3Aid&%24select=%3Aid%2Cmeetingtype%2Cmeetingdate%2Cresolution%2Cvoter%2Cvote%2Cresult",
-  "last_ok": "2026-12-19",
+  "failing_since": null,
+  "fails_in_row": 0,
+  "last_error": "",
+  "last_ok": "2026-12-20",
   "last_run": "2026-12-20",
   "title": "Council votes (Open Calgary)"
  },

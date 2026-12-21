@@ -122,8 +122,26 @@ def parse_minutes(html: str, by_surname: dict[str, str]) -> list[dict]:
                 votes[key] += voters(users[0].get_text(" "), by_surname)
         if not result or not text or not (votes["Yes"] or votes["No"]):
             continue
-        out.append({"resolution": text, "result": result, "votes": votes})
+        out.append({"resolution": text, "result": result, "votes": votes, "mover": mover(li, by_surname)})
     return out
+
+
+NAME = r"[A-Z][\w'’.-]*[a-z][\w'’.-]*"
+MOVED_RE = re.compile(rf"\b(?i:Moved by):?\s*((?:Deputy Mayor|Acting Mayor|Mayor|Councillor)\s+{NAME}(?:\s+{NAME}){{0,2}})")
+
+
+def mover(li, by_surname: dict[str, str]) -> str:
+    """Who moved the motion ("Moved by Councillor Ward"), as the dataset
+    spells the name, or "" when the minutes don't say."""
+    li = BeautifulSoup(str(li), "html.parser")
+    for part in li.select("div.MotionText, table.MotionVoters"):
+        part.decompose()
+    hit = MOVED_RE.search(clean(li.get_text(" ")))
+    if not hit:
+        return ""
+    # Only a member's name is taken, so stray words can't pass for one.
+    surname = hit.group(1).split()[-1].lower()
+    return by_surname.get(surname, "")
 
 
 TERM_START = "2025-10-20"
@@ -156,12 +174,16 @@ def run(since: str | None = None, reread: bool = False) -> dict:
     start = since or TERM_START
     s = requests.Session()
     s.headers["User-Agent"] = USER_AGENT
+    # Minutes read before movers were kept are read once more to add them.
+    # Everything read before is kept, and replaced wherever it is read again.
+    old = read_csv(OUT / "minutes_motions.csv")
+    add_movers = bool(old) and "mover" not in old[0]
     old_meetings = [] if reread else read_csv(OUT / "minutes_meetings.csv")
     # A meeting whose minutes showed no votes is looked at again for a month,
     # in case the City posts fuller minutes.
     recheck = (dt.date.today() - dt.timedelta(days=30)).isoformat()
     old_meetings = [m for m in old_meetings if m["motions"] != "0" or m["date"] < recheck]
-    done = {m["escribe_id"] for m in old_meetings}
+    done = set() if add_movers else {m["escribe_id"] for m in old_meetings}
     old_motions = [] if reread else read_csv(OUT / "minutes_motions.csv")
     old_ballots = [] if reread else read_csv(OUT / "minutes_ballots.csv")
     motions, ballots, read = [], [], []
@@ -193,7 +215,7 @@ def run(since: str | None = None, reread: bool = False) -> dict:
                 "id": motion_id, "date": date, "meeting_type": name, "result": p["result"],
                 "mentions_money": "yes" if MONEY_RE.search(p["resolution"]) else "",
                 "largest_amount": "" if amount is None else str(amount),
-                "resolution": p["resolution"], "minutes_url": url,
+                "resolution": p["resolution"], "minutes_url": url, "mover": p["mover"],
             })
             ballots += [{"motion_id": motion_id, "voter": v, "vote": vote} for vote, names in p["votes"].items() for v in names]
             count += 1
@@ -211,9 +233,11 @@ def run(since: str | None = None, reread: bool = False) -> dict:
     motions += [m for m in old_motions if m["id"] not in new_ids]
     ballots += [b for b in old_ballots if b["motion_id"] not in new_ids]
     write_csv(OUT / "minutes_motions.csv", motions,
-              ["id", "date", "meeting_type", "result", "mentions_money", "largest_amount", "resolution", "minutes_url"],
+              ["id", "date", "meeting_type", "result", "mentions_money", "largest_amount", "resolution", "minutes_url", "mover"],
               sort_key=lambda m: (m["date"], m["meeting_type"], m["id"]))
     write_csv(OUT / "minutes_ballots.csv", ballots, ["motion_id", "voter", "vote"], sort_key=lambda b: (b["motion_id"], b["voter"]))
+    reread_ids = {m["escribe_id"] for m in read}
+    old_meetings = [m for m in old_meetings if m["escribe_id"] not in reread_ids]
     write_csv(OUT / "minutes_meetings.csv", old_meetings + read, ["escribe_id", "date", "meeting_type", "motions", "read_on"],
               sort_key=lambda m: (m["date"], m["meeting_type"], m["escribe_id"]))
     write_csv(OUT / "awaiting_minutes.csv", awaiting, ["escribe_id", "date", "meeting_type", "url"],

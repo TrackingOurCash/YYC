@@ -254,18 +254,76 @@ def _group(rows):
     return out
 
 
-def from_news(rows: list[dict], meetings: list[dict], motions: list[dict]) -> tuple[list[dict], list[dict]]:
+def surnames(names) -> frozenset[str]:
+    return frozenset(n.split()[-1].lower() for n in names if n.strip())
+
+
+MONEY_FIGURE = re.compile(r"\$\s?(\d[\d,]*(?:\.\d+)?)\s*(billion|million|thousand)?", re.I)
+
+
+def figures(text: str) -> list[float]:
+    return [float(a.replace(",", "")) * SCALE.get((u or "").lower(), 1) for a, u in MONEY_FIGURE.findall(text)]
+
+
+def carried(result: str) -> bool:
+    r = result.upper()
+    return bool(re.search(r"\bCARRIED\b", r)) and not re.search(r"\bNOT\b|\bDEFEATED\b|\bLOST\b", r)
+
+
+def news_match(row: dict, candidates: list[dict], votes: dict) -> dict | None:
+    """The official vote a news-reported vote is, or None. It must have the
+    same result and the same members for and against (one name off at most,
+    for a reporter's slip); ties are broken by the dollar figures and the
+    names (programs, places) the two wordings share."""
+    yes, no = surnames(row["yes"].split(";")), surnames(row["no"].split(";"))
+    members = yes | no
+    names = {w.lower() for w in re.findall(r"\b[A-Z][A-Za-z]{3,}", row["resolution"])} - members - {"councillor", "mayor", "calgary", "final", "city"}
+    final = row["resolution"].startswith("Final vote")
+    best = None
+    for m in candidates:
+        v = votes.get(m["id"], {"Yes": frozenset(), "No": frozenset()})
+        off = len(yes ^ v["Yes"]) + len(no ^ v["No"])
+        if off > 1 or carried(row["result"]) != carried(m["result"]):
+            continue
+        theirs, text = figures(m["resolution"]), m["resolution"].lower()
+        score = -10 * off + 2 * sum(any(abs(a - b) <= 0.05 * max(a, b) for b in theirs) for a in figures(row["resolution"]))
+        score += sum(n in text for n in names)
+        # The final budget vote is the main motion "be adopted, as amended".
+        main = "be adopted, as amended" in m["resolution"]
+        score += 10 if final and main else -10 if final or main else 0
+        if best is None or score > best[0]:
+            best = (score, m)
+    return best and best[1]
+
+
+def from_news(rows: list[dict], motions: list[dict], ballots: list[dict]) -> tuple[list[dict], list[dict]]:
     """Votes entered by hand from news reports (data/votes/news_votes.csv),
     for meeting days the City hasn't posted any record of yet, such as budget
-    deliberations, whose minutes come only once the whole meeting ends. Each
-    row names the eScribe meeting(s) it belongs to; once minutes for any of
-    them have been read, or the City's data or a Summary of Proceedings has
-    that day, the row is dropped in favour of the official record."""
-    read_ids = {m["escribe_id"] for m in meetings if m.get("motions") not in ("", "0")}
-    official = {(m["date"], m["meeting_type"]) for m in motions}
-    keep, ballots = [], []
+    deliberations, whose minutes come only once the whole meeting ends.
+
+    Once the official record (minutes, a Summary of Proceedings or the City's
+    data) of that meeting is in, each news vote is matched to its official
+    vote, which then takes the day it was really held (minutes date a
+    meeting that recessed over weeks by its first day) and the news report's
+    plain-language summary, so the page still says who moved what. A news
+    vote with no official match is kept, still marked as a news report, so
+    the switch to the official record never loses a vote."""
+    votes: dict[str, dict[str, set]] = defaultdict(lambda: {"Yes": set(), "No": set()})
+    for b in ballots:
+        if b["vote"] in ("Yes", "No"):
+            votes[b["motion_id"]][b["vote"]].add(b["voter"].split()[-1].lower())
+    votes = {k: {"Yes": frozenset(v["Yes"]), "No": frozenset(v["No"])} for k, v in votes.items()}
+    used: set[str] = set()
+    keep, out_ballots = [], []
     for i, r in enumerate(rows):
-        if read_ids & set(r["escribe_ids"].split(";")) or (r["date"], r["meeting_type"]) in official:
+        ids = [e for e in r["escribe_ids"].split(";") if e]
+        candidates = [m for m in motions if m["id"] not in used and m.get("kind") != "news" and (
+            any(e in (m.get("minutes_url") or "") for e in ids) or (m["date"], m["meeting_type"]) == (r["date"], r["meeting_type"]))]
+        hit = news_match(r, candidates, votes) if candidates else None
+        if hit:
+            used.add(hit["id"])
+            hit["date"] = r["date"]
+            hit["summary"] = r["resolution"]
             continue
         mid = "n" + str(i).zfill(4) + re.sub(r"\W", "", r["date"])
         amount = re.findall(r"\$([\d.]+) million", r["resolution"])
@@ -273,11 +331,94 @@ def from_news(rows: list[dict], meetings: list[dict], motions: list[dict]) -> tu
             "id": mid, "date": r["date"], "meeting_type": r["meeting_type"], "result": r["result"],
             "mentions_money": "yes" if amount or MONEY_RE.search(r["resolution"]) else "",
             "largest_amount": str(int(max(float(a) for a in amount) * 1_000_000)) if amount else "",
-            "resolution": r["resolution"], "minutes_url": r["source_url"], "kind": "news",
+            "resolution": r["resolution"], "summary": r["resolution"], "minutes_url": r["source_url"], "kind": "news",
         })
-        ballots += [{"motion_id": mid, "voter": v, "vote": vote}
-                    for vote, col in (("Yes", "yes"), ("No", "no")) for v in r[col].split(";") if v]
-    return keep, ballots
+        out_ballots += [{"motion_id": mid, "voter": v, "vote": vote}
+                        for vote, col in (("Yes", "yes"), ("No", "no")) for v in r[col].split(";") if v]
+    return keep, out_ballots
+
+
+MOVER_RE = re.compile(r"^(?:Deputy Mayor|Mayor|Councillor) (.+?)['’]s (?:amendment|motion)\b", re.I)
+
+
+def moved_by(m: dict) -> str | None:
+    """Who moved it: from the minutes when they say, else from a news summary."""
+    if m.get("mover"):
+        return re.sub(r"^(?:Deputy Mayor|Acting Mayor|Mayor|Councillor)\s+", "", m["mover"]).strip() or None
+    hit = MOVER_RE.match(m.get("summary") or "")
+    return hit.group(1) if hit else None
+
+
+FIELDS = ["date", "meeting_type", "carried", "mentions_money", "largest_amount", "resolution", "yes", "no", "absent",
+          "adds_spending", "minutes_url", "minutes_kind", "summary", "moved_by"]
+
+
+def keep_named(out: list[list], voters: list[str], types: list[str]) -> list[list]:
+    """The fallback: no vote that the live page showed, with names, may vanish
+    or lose its names in a rebuild. Each vote in the last published file is
+    looked for in the new one (same meeting type, the same members for and
+    against, within 45 days, since a vote's date can move when news gives way
+    to minutes). A vote not found is put back from the last file as it was,
+    and a vote that came through with no names takes them from the last file."""
+    if not OUT.exists():
+        return out
+    try:
+        old = json.loads(OUT.read_text())
+    except ValueError:
+        return out
+    F = {f: i for i, f in enumerate(old.get("fields", []))}
+    need = ("date", "meeting_type", "resolution", "yes", "no", "absent")
+    if any(f not in F for f in need):
+        return out
+    ov, ot = old["voters"], old["meeting_types"]
+    idx = {v: i for i, v in enumerate(voters)}
+    tidx = {t: i for i, t in enumerate(types)}
+    names = lambda ids, vs: frozenset(vs[i] for i in ids)
+    day = lambda d: int(d[:4]) * 372 + int(d[5:7]) * 31 + int(d[8:10])
+    have: dict[tuple, list[int]] = defaultdict(list)
+    for m in out:
+        have[(types[m[1]], names(m[6], voters), names(m[7], voters))].append(day(m[0]))
+    texts: dict[tuple, list[list]] = defaultdict(list)
+    for m in out:
+        texts[(types[m[1]], norm(m[5]))].append(m)
+
+    def ids(who) -> list[int]:
+        for v in who:
+            if v not in idx:
+                idx[v] = len(voters)
+                voters.append(v)
+        return sorted(idx[v] for v in who)
+
+    restored = renamed = 0
+    for m in old["motions"]:
+        yes, no, absent = (names(m[F[k]], ov) for k in ("yes", "no", "absent"))
+        if not (yes or no or absent):
+            continue
+        kind = ot[m[F["meeting_type"]]]
+        twins = texts.get((kind, norm(m[F["resolution"]])), [])
+        same = next((t for t in twins if (names(t[6], voters), names(t[7], voters)) == (yes, no)), None) \
+            or next((t for t in twins if not (t[6] or t[7] or t[8])), None)
+        if same is not None:
+            # A news summary (and so who moved it) is kept even if the news
+            # row it came from is gone, and so is the day it was held.
+            if "summary" in F and m[F["summary"]] and not same[12]:
+                same[0], same[12], same[13] = m[F["date"]], m[F["summary"]], m[F["moved_by"]]
+            if not (same[6] or same[7] or same[8]):
+                same[6], same[7], same[8] = ids(yes), ids(no), ids(absent)
+                renamed += 1
+                continue
+        if any(abs(d - day(m[F["date"]])) <= 45 for d in have.get((kind, yes, no), [])):
+            continue
+        row = [m[F[f]] if f in F else None for f in FIELDS]
+        row[1] = tidx.setdefault(kind, len(types))
+        if row[1] == len(types):
+            types.append(kind)
+        row[6], row[7], row[8] = ids(yes), ids(no), ids(absent)
+        out.append(row)
+        restored += 1
+    if restored or renamed:
+        print(f"::warning::votes fallback: put back {restored} votes missing from this rebuild and names on {renamed}, from the last published votes.json")
+    return out
 
 
 def main() -> None:
@@ -288,7 +429,7 @@ def main() -> None:
     recent_ids = {m["id"] for m in recent}
     motions += recent
     ballots += [b for b in read("minutes_ballots.csv") if b["motion_id"] in recent_ids]
-    news, news_ballots = from_news(read("news_votes.csv"), read("minutes_meetings.csv"), motions)
+    news, news_ballots = from_news(read("news_votes.csv"), motions, ballots)
     motions += news
     ballots += news_ballots
 
@@ -318,7 +459,11 @@ def main() -> None:
             adds_spending(m["resolution"]),
             m.get("minutes_url") or None,
             m.get("kind") or None,
+            m.get("summary") or None,
+            moved_by(m),
         ])
+    out = keep_named(out, voters, types)
+    out.sort(key=lambda m: m[0], reverse=True)
 
     meta = SRC / "dataset.json"
     city_updated = json.loads(meta.read_text()).get("city_updated") if meta.exists() else None
@@ -327,7 +472,7 @@ def main() -> None:
     OUT.write_text(json.dumps({
         "city_updated": city_updated,
         "city_latest": city_latest,
-        "fields": ["date", "meeting_type", "carried", "mentions_money", "largest_amount", "resolution", "yes", "no", "absent", "adds_spending", "minutes_url", "minutes_kind"],
+        "fields": FIELDS,
         "check": check,
         # Meetings held whose minutes aren't posted yet, so their votes are still to come.
         "awaiting": [[a["date"], a["meeting_type"], a["url"]] for a in read("awaiting_minutes.csv")

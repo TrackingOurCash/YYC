@@ -428,6 +428,9 @@ footer { border-top: 3px double var(--ink); padding-top: 12px; }
 .closecalls tr.spend { background: color-mix(in srgb, var(--spend) 9%, transparent); }
 .closecalls tr.spend td:first-child { box-shadow: inset 4px 0 0 var(--spend); padding-left: 12px; }
 .closecalls .spend-tag { margin-left: 8px; }
+.closecalls .who { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.closecalls .who b { font-weight: 600; color: var(--ink); }
+.motion-brief { margin: 0 0 4px; font-weight: 600; }
 @media (max-width: 900px) {
   .front, .teasers { grid-template-columns: minmax(0, 1fr); }
   .front > *, .teasers > section { padding: 18px 0; }

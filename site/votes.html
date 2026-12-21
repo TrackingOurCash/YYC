@@ -292,10 +292,12 @@
   }
 
   const names = (idx) => idx.map((i) => voters[i]).join(", ");
-  // Long No lists swamp the row; past 7 names, say who didn't vote No instead.
+  // Long No lists swamp the row; past 7 names, say who didn't vote No, or
+  // list surnames only, so every row still shows who voted how.
   function noNames(m) {
     if (m.no.length <= 7) return names(m.no);
-    return m.yes.length && m.yes.length <= 4 ? `${m.no.length} members, all but ${names(m.yes)}` : `${m.no.length} members`;
+    if (m.yes.length && m.yes.length <= 4) return `${m.no.length} members, all but ${names(m.yes)}`;
+    return m.no.map((i) => voters[i].split(" ").pop()).join(", ");
   }
   function motionText(m) {
     const short = m.text.length > 220 ? m.text.slice(0, 220).replace(/\s+\S*$/, "") + "…" : m.text;
@@ -314,7 +316,7 @@
     gap: ["Missing from City data", "The City's votes data skipped this vote", "The City's data has this meeting but not this vote, so it's read from the meeting's published minutes."],
   };
   function motionCell(m) {
-    if (!m.spend && !m.minutes) return motionText(m);
+    if (!m.spend && !m.minutes && !m.summary && !m.movedBy) return motionText(m);
     const tags = el("div", { className: "tags" });
     if (m.spend) {
       const tag = el("span", { className: "spend-tag" }, "Adds spending");
@@ -328,7 +330,11 @@
       tags.append(tag);
     }
     const box = el("div");
-    box.append(tags, motionText(m));
+    box.append(tags);
+    // A news report's plain summary of an official vote, and who moved it.
+    if (m.summary) box.append(el("p", { className: "motion-brief" }, m.summary));
+    else if (m.movedBy) box.append(el("p", { className: "motion-brief" }, `Moved by ${m.movedBy}`));
+    box.append(motionText(m));
     return box;
   }
   function resultCell(m) {
@@ -446,8 +452,9 @@
     .then((data) => {
       voters = data.voters;
       types = data.meeting_types;
-      motions = data.motions.map(([date, t, carried, money, amount, text, yes, no, absent, spend, minutes, minutesKind]) => ({
+      motions = data.motions.map(([date, t, carried, money, amount, text, yes, no, absent, spend, minutes, minutesKind, summary, movedBy]) => ({
         date, type: types[t], council: / of Council$/.test(types[t]), carried: !!carried, money: !!money, amount, text, yes, no, absent, spend, minutes, minutesKind,
+        summary: summary && summary !== text ? summary : null, movedBy: movedBy || null,
       }));
       const latest = motions.reduce((m, x) => (x.date > m ? x.date : m), "");
       $("latest").textContent = dayName(latest);

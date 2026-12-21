@@ -120,6 +120,18 @@
     return { by: "", what: t.length > 170 ? t.slice(0, 167).replace(/\s+\S*$/, "") + "…" : t, plain: false };
   }
 
+  // Who voted how, by surname: "For: Chabot, Yule … Against: Ward". When
+  // nobody voted against, it says so instead of an empty list.
+  function whoVoted(m, voters) {
+    const sur = (ids) => ids.map((i) => voters[i].split(" ").pop()).join(", ");
+    const p = el("p", { className: "who" });
+    if (!m.yesIds.length && !m.noIds.length) return p;
+    if (!m.noIds.length) p.append(el("b", {}, `All ${m.yesIds.length} for: `), sur(m.yesIds));
+    else if (!m.yesIds.length) p.append(el("b", {}, `All ${m.noIds.length} against: `), sur(m.noIds));
+    else p.append(el("b", {}, "For: "), sur(m.yesIds), el("br"), el("b", {}, "Against: "), sur(m.noIds));
+    return p;
+  }
+
   get("votes.json").then((d) => {
     const F = Object.fromEntries(d.fields.map((f, i) => [f, i]));
     const types = d.meeting_types;
@@ -137,10 +149,17 @@
     const latest = term.reduce((a, m) => (m[F.date] > a ? m[F.date] : a), "");
     const from = new Date(latest + "T12:00"); from.setDate(from.getDate() - 10);
     const since = from.toISOString().slice(0, 10);
-    const recent = term.filter((m) => m[F.date] >= since).map((m) => ({
-      date: m[F.date], carried: !!m[F.carried], yes: m[F.yes].length, no: m[F.no].length,
-      amount: m[F.largest_amount] || 0, adds: !!m[F.adds_spending], ...parse(m[F.resolution]),
-    }));
+    // A news report's plain summary ("Councillor Ward's amendment to ...")
+    // reads better than the minutes' wording, and says who moved it.
+    const text = (m) => (F.summary !== undefined && m[F.summary]) || m[F.resolution];
+    const recent = term.filter((m) => m[F.date] >= since).map((m) => {
+      const p = parse(text(m));
+      return {
+        date: m[F.date], carried: !!m[F.carried], yes: m[F.yes].length, no: m[F.no].length,
+        yesIds: m[F.yes], noIds: m[F.no], amount: m[F.largest_amount] || 0, adds: !!m[F.adds_spending],
+        ...p, by: (F.moved_by !== undefined && m[F.moved_by] ? m[F.moved_by].split(" ").pop() : "") || p.by,
+      };
+    });
     const first = recent.reduce((a, m) => (m.date < a ? m.date : a), latest);
     const close = recent.filter((m) => m.yes && m.no && Math.abs(m.yes - m.no) <= 1).length;
     const byAmount = [...recent].sort((a, b) => b.amount - a.amount);
@@ -149,10 +168,10 @@
     set("kicker", first === latest ? `Council · ${longDay(latest)}` : `Council · ${longDay(first)} to ${longDay(latest)}`);
     const top = stories[0];
     // A vote that adopts a whole budget outranks any single amendment.
-    const budget = term.filter((m) => m[F.date] >= since && /^Final vote approving .*budget/i.test(m[F.resolution]))
+    const budget = term.filter((m) => m[F.date] >= since && /^Final vote approving .*budget/i.test(text(m)))
       .sort((a, b) => b[F.date].localeCompare(a[F.date]))[0];
     if (budget) {
-      const res = budget[F.resolution];
+      const res = text(budget);
       const span = (res.match(/\d{4}-\d{4}/) || ["four-year"])[0].replace("-", "–");
       const rates = [...res.matchAll(/([\d.]+)% in (\d{4})/g)].map((r) => ({ pct: r[1], year: r[2] }));
       const yes = budget[F.yes].length, no = budget[F.no].length;
@@ -193,6 +212,7 @@
       const tr = el("tr", { className: m.adds ? "spend" : "" });
       const what = el("td", {}, cap(m.what));
       if (m.adds) what.append(el("span", { className: "spend-tag" }, "Adds spending"));
+      what.append(whoVoted(m, d.voters));
       const res = el("td", { className: "res" }, m.carried ? "Carried" : "Lost");
       if (m.carried) res.style.fontWeight = "700";
       tr.append(el("td", { className: "date" }, shortDay(m.date)), el("td", {}, m.by || "–"), what, res, el("td", { className: "num" }, `${m.yes}–${m.no}`));

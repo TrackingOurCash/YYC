@@ -25,7 +25,7 @@ DATA = ["jobs_summary.json", "postings.json", "budget.json", "votes.json", "gran
 LOOK_BACK = 50  # commits
 
 
-def problem(text: str | None) -> str | None:
+def problem(text: str | None, name: str = "") -> str | None:
     """Why this data file can't be published, or None when it is fine."""
     if text is None:
         return "missing"
@@ -37,6 +37,22 @@ def problem(text: str | None) -> str | None:
         return f"not valid JSON ({e})"
     if value in ({}, [], None):
         return "has no data"
+    if name == "votes.json":
+        return votes_problem(value)
+    return None
+
+
+def votes_problem(d: dict) -> str | None:
+    """Every vote must say who voted how."""
+    try:
+        F = {f: i for i, f in enumerate(d["fields"])}
+        blank = [m for m in d["motions"] if not (m[F["yes"]] or m[F["no"]] or m[F["absent"]])]
+    except (KeyError, TypeError, IndexError):
+        return "not in the votes format"
+    if not d["motions"]:
+        return "has no votes"
+    if blank:
+        return f"missing names on {len(blank)} votes (latest {max(m[F['date']] for m in blank)})"
     return None
 
 
@@ -49,7 +65,7 @@ def last_good(rel: str) -> tuple[str, str] | None:
     log = git("log", f"-{LOOK_BACK}", "--format=%h", "--", rel)
     for commit in log.stdout.split():
         shown = git("show", f"{commit}:{rel}")
-        if shown.returncode == 0 and problem(shown.stdout) is None:
+        if shown.returncode == 0 and problem(shown.stdout, Path(rel).name) is None:
             return shown.stdout, commit
     return None
 
@@ -61,7 +77,7 @@ def main() -> int:
             failed.append(f"site/{page} is missing or empty")
     for name in DATA:
         path = SITE / "data" / name
-        why = problem(path.read_text() if path.is_file() else None)
+        why = problem(path.read_text() if path.is_file() else None, name)
         if why is None:
             continue
         good = last_good(f"site/data/{name}")

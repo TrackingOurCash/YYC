@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3285,
-  "positions": 3680,
-  "permanent": 435,
-  "temporary": 404,
+  "postings": 3287,
+  "positions": 3682,
+  "permanent": 436,
+  "temporary": 405,
   "unknown_type": 2841,
-  "est_annual_cost": 185516330,
-  "with_pay": 1603
+  "est_annual_cost": 185751288,
+  "with_pay": 1607
  },
  "by_month": {
   "2024-01": {
@@ -71,7 +71,7 @@
    "permanent": 1,
    "temporary": 2,
    "unknown_type": 97,
-   "est_annual_cost": 4788552,
+   "est_annual_cost": 4791116,
    "with_pay": 49
   },
   "2024-10": {
@@ -98,8 +98,8 @@
    "permanent": 35,
    "temporary": 3,
    "unknown_type": 57,
-   "est_annual_cost": 3095550,
-   "with_pay": 34
+   "est_annual_cost": 3162172,
+   "with_pay": 36
   },
   "2025-01": {
    "postings": 68,
@@ -107,7 +107,7 @@
    "permanent": 8,
    "temporary": 35,
    "unknown_type": 58,
-   "est_annual_cost": 5348090,
+   "est_annual_cost": 5350654,
    "with_pay": 40
   },
   "2025-02": {
@@ -291,13 +291,13 @@
    "with_pay": 79
   },
   "2026-12": {
-   "postings": 42,
-   "positions": 66,
-   "permanent": 45,
-   "temporary": 21,
+   "postings": 44,
+   "positions": 68,
+   "permanent": 46,
+   "temporary": 22,
    "unknown_type": 0,
-   "est_annual_cost": 5342313,
-   "with_pay": 37
+   "est_annual_cost": 5505521,
+   "with_pay": 39
   }
  },
  "by_category": {
@@ -307,8 +307,8 @@
    "permanent": 18,
    "temporary": 44,
    "unknown_type": 553,
-   "est_annual_cost": 31774980,
-   "with_pay": 314
+   "est_annual_cost": 31841602,
+   "with_pay": 316
   },
   "Apprentice/Student": {
    "postings": 486,
@@ -320,13 +320,13 @@
    "with_pay": 24
   },
   "Business/Customer Support": {
-   "postings": 398,
-   "positions": 437,
-   "permanent": 46,
+   "postings": 399,
+   "positions": 438,
+   "permanent": 47,
    "temporary": 90,
    "unknown_type": 301,
-   "est_annual_cost": 27106106,
-   "with_pay": 251
+   "est_annual_cost": 27139417,
+   "with_pay": 252
   },
   "Science/Technical": {
    "postings": 216,
@@ -347,13 +347,13 @@
    "with_pay": 86
   },
   "Engineering and Geoscience": {
-   "postings": 162,
-   "positions": 172,
+   "postings": 163,
+   "positions": 173,
    "permanent": 52,
-   "temporary": 12,
+   "temporary": 13,
    "unknown_type": 108,
-   "est_annual_cost": 11605132,
-   "with_pay": 75
+   "est_annual_cost": 11735029,
+   "with_pay": 76
   },
   "Labour/Operations Support": {
    "postings": 155,
@@ -379,7 +379,7 @@
    "permanent": 9,
    "temporary": 2,
    "unknown_type": 110,
-   "est_annual_cost": 6031869,
+   "est_annual_cost": 6036997,
    "with_pay": 44
   },
   "Trades": {
@@ -606,8 +606,17 @@
    "permanent": 1,
    "temporary": 0,
    "unknown_type": 2841,
-   "est_annual_cost": 116047097,
-   "with_pay": 1183
+   "est_annual_cost": 116118847,
+   "with_pay": 1185
+  },
+  "Calgary Police Service": {
+   "postings": 40,
+   "positions": 60,
+   "permanent": 32,
+   "temporary": 28,
+   "unknown_type": 0,
+   "est_annual_cost": 5018760,
+   "with_pay": 35
   },
   "Water Services": {
    "postings": 40,
@@ -617,15 +626,6 @@
    "unknown_type": 0,
    "est_annual_cost": 11744466,
    "with_pay": 40
-  },
-  "Calgary Police Service": {
-   "postings": 39,
-   "positions": 59,
-   "permanent": 31,
-   "temporary": 28,
-   "unknown_type": 0,
-   "est_annual_cost": 4985449,
-   "with_pay": 34
   },
   "Recreation and Social Programs": {
    "postings": 35,
@@ -843,6 +843,15 @@
    "est_annual_cost": 513381,
    "with_pay": 5
   },
+  "Environmental Risk and Resilience": {
+   "postings": 4,
+   "positions": 4,
+   "permanent": 0,
+   "temporary": 4,
+   "unknown_type": 0,
+   "est_annual_cost": 481944,
+   "with_pay": 4
+  },
   "Utilities Delivery": {
    "postings": 4,
    "positions": 6,
@@ -895,15 +904,6 @@
    "temporary": 2,
    "unknown_type": 0,
    "est_annual_cost": 513259,
-   "with_pay": 3
-  },
-  "Environmental Risk and Resilience": {
-   "postings": 3,
-   "positions": 3,
-   "permanent": 0,
-   "temporary": 3,
-   "unknown_type": 0,
-   "est_annual_cost": 352047,
    "with_pay": 3
   },
   "Real Estate & Development Services": {

@@ -2,13 +2,13 @@
  "generated": "2026-12-23",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3287,
-  "positions": 3682,
+  "postings": 3288,
+  "positions": 3683,
   "permanent": 436,
-  "temporary": 405,
+  "temporary": 406,
   "unknown_type": 2841,
-  "est_annual_cost": 185751288,
-  "with_pay": 1607
+  "est_annual_cost": 185833370,
+  "with_pay": 1609
  },
  "by_month": {
   "2024-01": {
@@ -233,8 +233,8 @@
    "permanent": 32,
    "temporary": 17,
    "unknown_type": 61,
-   "est_annual_cost": 8952855,
-   "with_pay": 66
+   "est_annual_cost": 8993896,
+   "with_pay": 67
   },
   "2026-06": {
    "postings": 123,
@@ -291,13 +291,13 @@
    "with_pay": 79
   },
   "2026-12": {
-   "postings": 44,
-   "positions": 68,
+   "postings": 45,
+   "positions": 69,
    "permanent": 46,
-   "temporary": 22,
+   "temporary": 23,
    "unknown_type": 0,
-   "est_annual_cost": 5505521,
-   "with_pay": 39
+   "est_annual_cost": 5546562,
+   "with_pay": 40
   }
  },
  "by_category": {
@@ -365,13 +365,13 @@
    "with_pay": 80
   },
   "Leisure Services": {
-   "postings": 153,
-   "positions": 184,
+   "postings": 154,
+   "positions": 185,
    "permanent": 3,
-   "temporary": 61,
+   "temporary": 62,
    "unknown_type": 120,
-   "est_annual_cost": 6278076,
-   "with_pay": 84
+   "est_annual_cost": 6360158,
+   "with_pay": 86
   },
   "Engineering Services": {
    "postings": 119,
@@ -606,8 +606,8 @@
    "permanent": 1,
    "temporary": 0,
    "unknown_type": 2841,
-   "est_annual_cost": 116118847,
-   "with_pay": 1185
+   "est_annual_cost": 116159888,
+   "with_pay": 1186
   },
   "Calgary Police Service": {
    "postings": 40,
@@ -628,13 +628,13 @@
    "with_pay": 40
   },
   "Recreation and Social Programs": {
-   "postings": 35,
-   "positions": 66,
+   "postings": 36,
+   "positions": 67,
    "permanent": 4,
-   "temporary": 62,
+   "temporary": 63,
    "unknown_type": 0,
-   "est_annual_cost": 3251576,
-   "with_pay": 35
+   "est_annual_cost": 3292617,
+   "with_pay": 36
   },
   "Calgary Transit": {
    "postings": 26,

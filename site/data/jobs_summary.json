@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3288,
-  "positions": 3683,
-  "permanent": 436,
+  "postings": 3290,
+  "positions": 3685,
+  "permanent": 438,
   "temporary": 406,
   "unknown_type": 2841,
-  "est_annual_cost": 185833370,
-  "with_pay": 1609
+  "est_annual_cost": 186083235,
+  "with_pay": 1611
  },
  "by_month": {
   "2024-01": {
@@ -98,7 +98,7 @@
    "permanent": 35,
    "temporary": 3,
    "unknown_type": 57,
-   "est_annual_cost": 3162172,
+   "est_annual_cost": 3162678,
    "with_pay": 36
   },
   "2025-01": {
@@ -291,13 +291,13 @@
    "with_pay": 79
   },
   "2026-12": {
-   "postings": 45,
-   "positions": 69,
-   "permanent": 46,
+   "postings": 47,
+   "positions": 71,
+   "permanent": 48,
    "temporary": 23,
    "unknown_type": 0,
-   "est_annual_cost": 5546562,
-   "with_pay": 40
+   "est_annual_cost": 5795921,
+   "with_pay": 42
   }
  },
  "by_category": {
@@ -329,13 +329,13 @@
    "with_pay": 252
   },
   "Science/Technical": {
-   "postings": 216,
-   "positions": 233,
-   "permanent": 17,
+   "postings": 217,
+   "positions": 234,
+   "permanent": 18,
    "temporary": 30,
    "unknown_type": 186,
-   "est_annual_cost": 16090182,
-   "with_pay": 153
+   "est_annual_cost": 16183757,
+   "with_pay": 154
   },
   "Information Technology": {
    "postings": 170,
@@ -347,13 +347,13 @@
    "with_pay": 86
   },
   "Engineering and Geoscience": {
-   "postings": 163,
-   "positions": 173,
-   "permanent": 52,
+   "postings": 164,
+   "positions": 174,
+   "permanent": 53,
    "temporary": 13,
    "unknown_type": 108,
-   "est_annual_cost": 11735029,
-   "with_pay": 76
+   "est_annual_cost": 11890813,
+   "with_pay": 77
   },
   "Labour/Operations Support": {
    "postings": 155,
@@ -379,7 +379,7 @@
    "permanent": 9,
    "temporary": 2,
    "unknown_type": 110,
-   "est_annual_cost": 6036997,
+   "est_annual_cost": 6037503,
    "with_pay": 44
   },
   "Trades": {
@@ -606,8 +606,17 @@
    "permanent": 1,
    "temporary": 0,
    "unknown_type": 2841,
-   "est_annual_cost": 116159888,
+   "est_annual_cost": 116160394,
    "with_pay": 1186
+  },
+  "Water Services": {
+   "postings": 41,
+   "positions": 145,
+   "permanent": 72,
+   "temporary": 73,
+   "unknown_type": 0,
+   "est_annual_cost": 11838041,
+   "with_pay": 41
   },
   "Calgary Police Service": {
    "postings": 40,
@@ -617,15 +626,6 @@
    "unknown_type": 0,
    "est_annual_cost": 5018760,
    "with_pay": 35
-  },
-  "Water Services": {
-   "postings": 40,
-   "positions": 144,
-   "permanent": 71,
-   "temporary": 73,
-   "unknown_type": 0,
-   "est_annual_cost": 11744466,
-   "with_pay": 40
   },
   "Recreation and Social Programs": {
    "postings": 36,
@@ -655,13 +655,13 @@
    "with_pay": 23
   },
   "Project Development": {
-   "postings": 18,
-   "positions": 21,
-   "permanent": 17,
+   "postings": 19,
+   "positions": 22,
+   "permanent": 18,
    "temporary": 4,
    "unknown_type": 0,
-   "est_annual_cost": 2482524,
-   "with_pay": 16
+   "est_annual_cost": 2638308,
+   "with_pay": 17
   },
   "Capital Planning and Business Services": {
    "postings": 18,

@@ -3,6 +3,13 @@
  "sources": {
   "livewire": [
    {
+    "title": "LiveWire Calgary’s most-read stories of 2026",
+    "url": "https://livewirecalgary.com/2026/12/30/livewire-calgarys-most-read-stories-of-2026/",
+    "date": "2026-12-30",
+    "summary": "While there can be crossover between the newsmakers in 2026 and the most-read list, sometimes a one-off story catches fire and defies conventional wisdom to find itself among the leaders. This year’s LWC most-read list…",
+    "image": "https://livewirecalgary.com/wp-content/uploads/2026/07/Screenshot-2026-07-22-at-10.59.56-am-1024x773.png"
+   },
+   {
     "title": "LiveWire Calgary’s top 10 newsmaking stories of 2026",
     "url": "https://livewirecalgary.com/2026/12/29/livewire-calgarys-top-10-newsmaking-stories-of-2026/",
     "date": "2026-12-29",
@@ -29,13 +36,6 @@
     "date": "2026-12-24",
     "summary": "The City of Calgary is taking a bit of a breather over the holidays, and that will affect some city services over the next 10 days. Here’s a breakdown of what Calgarians can expect (info from the City of Calgary): Waste…",
     "image": "https://livewirecalgary.com/wp-content/uploads/2018/12/Christmas-photo-LWC.jpg"
-   },
-   {
-    "title": "Tyers calls for Calgary cybersecurity review in the wake of attacks against the province, Rocky View",
-    "url": "https://livewirecalgary.com/2026/12/23/calgary-cybersecurity-review-attack-alberta-rocky-view/",
-    "date": "2026-12-23",
-    "summary": "Urgent cybersecurity action is being sought by a Calgary city councillor, after recent attacks against the provincial government and a nearby municipality. Ward 1 Coun. Kim Tyers issued a media release Wednesday, saying…",
-    "image": "https://livewirecalgary.com/wp-content/uploads/2023/09/City-Hall-Sept-2023.jpg"
    }
   ],
   "sprawl": [

@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3290,
-  "positions": 3685,
-  "permanent": 438,
-  "temporary": 406,
+  "postings": 3292,
+  "positions": 3687,
+  "permanent": 439,
+  "temporary": 407,
   "unknown_type": 2841,
-  "est_annual_cost": 186083235,
-  "with_pay": 1611
+  "est_annual_cost": 186286241,
+  "with_pay": 1613
  },
  "by_month": {
   "2024-01": {
@@ -291,13 +291,13 @@
    "with_pay": 79
   },
   "2026-12": {
-   "postings": 47,
-   "positions": 71,
-   "permanent": 48,
-   "temporary": 23,
+   "postings": 49,
+   "positions": 73,
+   "permanent": 49,
+   "temporary": 24,
    "unknown_type": 0,
-   "est_annual_cost": 5795921,
-   "with_pay": 42
+   "est_annual_cost": 5998927,
+   "with_pay": 44
   }
  },
  "by_category": {
@@ -320,13 +320,13 @@
    "with_pay": 24
   },
   "Business/Customer Support": {
-   "postings": 399,
-   "positions": 438,
+   "postings": 400,
+   "positions": 439,
    "permanent": 47,
-   "temporary": 90,
+   "temporary": 91,
    "unknown_type": 301,
-   "est_annual_cost": 27139417,
-   "with_pay": 252
+   "est_annual_cost": 27212526,
+   "with_pay": 253
   },
   "Science/Technical": {
    "postings": 217,
@@ -347,13 +347,13 @@
    "with_pay": 86
   },
   "Engineering and Geoscience": {
-   "postings": 164,
-   "positions": 174,
-   "permanent": 53,
+   "postings": 165,
+   "positions": 175,
+   "permanent": 54,
    "temporary": 13,
    "unknown_type": 108,
-   "est_annual_cost": 11890813,
-   "with_pay": 77
+   "est_annual_cost": 12020710,
+   "with_pay": 78
   },
   "Labour/Operations Support": {
    "postings": 155,
@@ -609,6 +609,15 @@
    "est_annual_cost": 116160394,
    "with_pay": 1186
   },
+  "Calgary Police Service": {
+   "postings": 41,
+   "positions": 61,
+   "permanent": 32,
+   "temporary": 29,
+   "unknown_type": 0,
+   "est_annual_cost": 5091869,
+   "with_pay": 36
+  },
   "Water Services": {
    "postings": 41,
    "positions": 145,
@@ -617,15 +626,6 @@
    "unknown_type": 0,
    "est_annual_cost": 11838041,
    "with_pay": 41
-  },
-  "Calgary Police Service": {
-   "postings": 40,
-   "positions": 60,
-   "permanent": 32,
-   "temporary": 28,
-   "unknown_type": 0,
-   "est_annual_cost": 5018760,
-   "with_pay": 35
   },
   "Recreation and Social Programs": {
    "postings": 36,
@@ -637,13 +637,13 @@
    "with_pay": 36
   },
   "Calgary Transit": {
-   "postings": 26,
-   "positions": 30,
-   "permanent": 21,
+   "postings": 27,
+   "positions": 31,
+   "permanent": 22,
    "temporary": 9,
    "unknown_type": 0,
-   "est_annual_cost": 3307110,
-   "with_pay": 26
+   "est_annual_cost": 3437007,
+   "with_pay": 27
   },
   "Mobility": {
    "postings": 24,

@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3292,
-  "positions": 3687,
+  "postings": 3293,
+  "positions": 3688,
   "permanent": 439,
-  "temporary": 407,
+  "temporary": 408,
   "unknown_type": 2841,
-  "est_annual_cost": 186286241,
-  "with_pay": 1613
+  "est_annual_cost": 186369178,
+  "with_pay": 1614
  },
  "by_month": {
   "2024-01": {
@@ -291,13 +291,13 @@
    "with_pay": 79
   },
   "2026-12": {
-   "postings": 49,
-   "positions": 73,
+   "postings": 50,
+   "positions": 74,
    "permanent": 49,
-   "temporary": 24,
+   "temporary": 25,
    "unknown_type": 0,
-   "est_annual_cost": 5998927,
-   "with_pay": 44
+   "est_annual_cost": 6081864,
+   "with_pay": 45
   }
  },
  "by_category": {
@@ -473,13 +473,13 @@
    "with_pay": 31
   },
   "Legal": {
-   "postings": 35,
-   "positions": 40,
+   "postings": 36,
+   "positions": 41,
    "permanent": 12,
-   "temporary": 3,
+   "temporary": 4,
    "unknown_type": 25,
-   "est_annual_cost": 1233367,
-   "with_pay": 6
+   "est_annual_cost": 1316304,
+   "with_pay": 7
   },
   "Corp Affairs/Communications": {
    "postings": 30,
@@ -753,6 +753,15 @@
    "est_annual_cost": 1158346,
    "with_pay": 9
   },
+  "Law": {
+   "postings": 8,
+   "positions": 10,
+   "permanent": 6,
+   "temporary": 4,
+   "unknown_type": 0,
+   "est_annual_cost": 160806,
+   "with_pay": 2
+  },
   "Emergency Management & Community Safety": {
    "postings": 8,
    "positions": 65,
@@ -770,15 +779,6 @@
    "unknown_type": 0,
    "est_annual_cost": 824183,
    "with_pay": 7
-  },
-  "Law": {
-   "postings": 7,
-   "positions": 9,
-   "permanent": 6,
-   "temporary": 3,
-   "unknown_type": 0,
-   "est_annual_cost": 77869,
-   "with_pay": 1
   },
   "Calgary Fire Department": {
    "postings": 7,

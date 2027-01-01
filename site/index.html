@@ -29,6 +29,17 @@
     <p class="deck" id="deck">What the City of Calgary commits to spend, collected from the City's own public data and updated every morning.</p>
   </section>
 
+  <section class="council-next" id="council-next" aria-labelledby="cn-h">
+    <div class="cn-when">
+      <div class="kicker">◆ Council calendar ◆</div>
+      <h2 id="cn-h">Next council meeting</h2>
+      <p class="cn-date" id="cn-date">Checking the City's calendar…</p>
+      <p class="cn-meta" id="cn-meta"></p>
+      <p class="cn-links" id="cn-links"></p>
+    </div>
+    <div class="cn-agenda" id="cn-agenda"></div>
+  </section>
+
   <div class="front">
     <article class="lead" aria-label="Lead story">
       <div id="lead-body"><p>Loading the latest council votes…</p></div>
@@ -102,6 +113,7 @@
 
 <script src="assets/common.js"></script>
 <script src="assets/news.js" defer></script>
+<script src="assets/meetings.js" defer></script>
 <script>
 (() => {
   const { $, el, money, num, yearColor } = YYC;

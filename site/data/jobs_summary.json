@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "tracking_since": "2024-01-05",
  "total": {
-  "postings": 3293,
-  "positions": 3688,
-  "permanent": 439,
+  "postings": 3294,
+  "positions": 3690,
+  "permanent": 441,
   "temporary": 408,
   "unknown_type": 2841,
-  "est_annual_cost": 186369178,
-  "with_pay": 1614
+  "est_annual_cost": 470212449,
+  "with_pay": 1615
  },
  "by_month": {
   "2024-01": {
@@ -98,7 +98,7 @@
    "permanent": 35,
    "temporary": 3,
    "unknown_type": 57,
-   "est_annual_cost": 3162678,
+   "est_annual_cost": 34666425,
    "with_pay": 36
   },
   "2025-01": {
@@ -298,6 +298,15 @@
    "unknown_type": 0,
    "est_annual_cost": 6081864,
    "with_pay": 45
+  },
+  "2027-01": {
+   "postings": 1,
+   "positions": 2,
+   "permanent": 2,
+   "temporary": 0,
+   "unknown_type": 0,
+   "est_annual_cost": 252339524,
+   "with_pay": 1
   }
  },
  "by_category": {
@@ -347,13 +356,13 @@
    "with_pay": 86
   },
   "Engineering and Geoscience": {
-   "postings": 165,
-   "positions": 175,
-   "permanent": 54,
+   "postings": 166,
+   "positions": 177,
+   "permanent": 56,
    "temporary": 13,
    "unknown_type": 108,
-   "est_annual_cost": 12020710,
-   "with_pay": 78
+   "est_annual_cost": 264360234,
+   "with_pay": 79
   },
   "Labour/Operations Support": {
    "postings": 155,
@@ -379,7 +388,7 @@
    "permanent": 9,
    "temporary": 2,
    "unknown_type": 110,
-   "est_annual_cost": 6037503,
+   "est_annual_cost": 37541250,
    "with_pay": 44
   },
   "Trades": {
@@ -606,7 +615,7 @@
    "permanent": 1,
    "temporary": 0,
    "unknown_type": 2841,
-   "est_annual_cost": 116160394,
+   "est_annual_cost": 147664141,
    "with_pay": 1186
   },
   "Calgary Police Service": {
@@ -681,6 +690,15 @@
    "est_annual_cost": 1656068,
    "with_pay": 15
   },
+  "Public Spaces Delivery": {
+   "postings": 13,
+   "positions": 15,
+   "permanent": 9,
+   "temporary": 6,
+   "unknown_type": 0,
+   "est_annual_cost": 253732448,
+   "with_pay": 13
+  },
   "Finance": {
    "postings": 13,
    "positions": 16,
@@ -697,15 +715,6 @@
    "temporary": 13,
    "unknown_type": 0,
    "est_annual_cost": 2189509,
-   "with_pay": 12
-  },
-  "Public Spaces Delivery": {
-   "postings": 12,
-   "positions": 13,
-   "permanent": 7,
-   "temporary": 6,
-   "unknown_type": 0,
-   "est_annual_cost": 1392924,
    "with_pay": 12
   },
   "Human Resources": {

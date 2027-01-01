@@ -7,7 +7,7 @@
   "permanent": 441,
   "temporary": 408,
   "unknown_type": 2841,
-  "est_annual_cost": 470212449,
+  "est_annual_cost": 186680995,
   "with_pay": 1615
  },
  "by_month": {
@@ -98,7 +98,7 @@
    "permanent": 35,
    "temporary": 3,
    "unknown_type": 57,
-   "est_annual_cost": 34666425,
+   "est_annual_cost": 3162930,
    "with_pay": 36
   },
   "2025-01": {
@@ -305,7 +305,7 @@
    "permanent": 2,
    "temporary": 0,
    "unknown_type": 0,
-   "est_annual_cost": 252339524,
+   "est_annual_cost": 311565,
    "with_pay": 1
   }
  },
@@ -361,7 +361,7 @@
    "permanent": 56,
    "temporary": 13,
    "unknown_type": 108,
-   "est_annual_cost": 264360234,
+   "est_annual_cost": 12332275,
    "with_pay": 79
   },
   "Labour/Operations Support": {
@@ -388,7 +388,7 @@
    "permanent": 9,
    "temporary": 2,
    "unknown_type": 110,
-   "est_annual_cost": 37541250,
+   "est_annual_cost": 6037755,
    "with_pay": 44
   },
   "Trades": {
@@ -615,7 +615,7 @@
    "permanent": 1,
    "temporary": 0,
    "unknown_type": 2841,
-   "est_annual_cost": 147664141,
+   "est_annual_cost": 116160646,
    "with_pay": 1186
   },
   "Calgary Police Service": {
@@ -696,7 +696,7 @@
    "permanent": 9,
    "temporary": 6,
    "unknown_type": 0,
-   "est_annual_cost": 253732448,
+   "est_annual_cost": 1704489,
    "with_pay": 13
   },
   "Finance": {

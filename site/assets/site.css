@@ -20,6 +20,10 @@
   --y2024: #0b98b8;
   --y2025: #a3207e;
   --y2026: #cf9e00;
+  /* Later years take these in turn (2027, 2028, 2029, then repeat). */
+  --y-next0: #d8621c;
+  --y-next1: #6a48bf;
+  --y-next2: #8a5a2b;
   --y-other: #b5b3aa;
   /* Council motions that add spending. */
   --spend: #b8467a;
@@ -49,6 +53,12 @@
     --y2024: #12a0bd;
     --y2025: #b02f8a;
     --y2026: #d9a812;
+  --y-next0: #e9762f;
+  --y-next1: #8c6ee0;
+  --y-next2: #b07a45;
+    --y-next0: #e9762f;
+    --y-next1: #8c6ee0;
+    --y-next2: #b07a45;
     --y-other: #5a5954;
     --spend: #c95591;
     --yes: #2fae68;

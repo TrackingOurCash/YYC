@@ -104,7 +104,7 @@
 <script src="assets/news.js" defer></script>
 <script>
 (() => {
-  const { $, el, money, num, yearColor } = YYC;
+  const { $, el, money, num, yearColor, focusYear } = YYC;
   const get = (f) => fetch(`data/${f}`, { cache: "no-cache" }).then((r) => r.json());
   const set = (id, text) => { const n = $(id); if (n) n.textContent = text; };
   const longDay = (d) => new Date(d + "T12:00").toLocaleDateString("en-CA", { month: "long", day: "numeric" });
@@ -240,10 +240,14 @@
   get("postings.json").then((all) => {
     const byYear = {};
     for (const p of all) { const y = p.first_seen.slice(0, 4); byYear[y] = (byYear[y] || 0) + 1; }
+    // In January, lead with the last full year; the new year still shows as a bar.
+    const cur = focusYear(all.map((p) => p.first_seen));
     const years = Object.keys(byYear).sort().slice(-3);
-    const cur = years[years.length - 1];
+    const latestYear = years[years.length - 1];
     set("l-jobs-label", `Job postings, ${cur}`); set("l-jobs", num(byYear[cur]));
-    set("t-jobs-h", `The City has posted ${num(byYear[cur])} jobs in ${cur}`);
+    set("t-jobs-h", cur === latestYear
+      ? `The City has posted ${num(byYear[cur])} ${byYear[cur] === 1 ? "job" : "jobs"} in ${cur}`
+      : `The City posted ${num(byYear[cur])} jobs in ${cur}`);
     const max = Math.max(...years.map((y) => byYear[y]));
     $("t-jobs-bars").replaceChildren(...years.map((y) => {
       const bar = el("i"); bar.style.width = `${(100 * byYear[y]) / max}%`; bar.style.setProperty("--c", yearColor(y));

@@ -209,7 +209,7 @@
     sel.replaceChildren();
     fillSelect("f-year", years);
     const thisYear = new Date().getFullYear();
-    if (!years.includes(state.year)) state.year = years.includes(thisYear) ? thisYear : years[years.length - 1];
+    if (!years.includes(state.year)) state.year = years.includes(thisYear) ? thisYear : (years.find((y) => y <= thisYear) ?? years[years.length - 1]);
     sel.value = state.year;
   }
 

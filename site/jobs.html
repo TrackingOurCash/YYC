@@ -133,7 +133,7 @@
 <script src="assets/common.js"></script>
 <script>
 (() => {
-  const { $, money, moneyFull, num, monthName, dayName, yearColor, el, hbars, columns, table, fillSelect, onResize } = YYC;
+  const { $, money, moneyFull, num, monthName, dayName, yearColor, focusYear, el, hbars, columns, table, fillSelect, onResize } = YYC;
   let all = [];
   const state = { year: "", month: "", dept: "", cat: "", type: "", unknown: true, group: "category", compare: "ytd", sort: "first_seen", dir: -1, shown: 100 };
 
@@ -311,8 +311,15 @@
       const years = [...new Set(all.map((p) => p.first_seen.slice(0, 4)))].sort().reverse();
       fillSelect("f-year", years);
       $("f-year").append(el("option", { value: "" }, "All years"));
-      state.year = years[0] || "";
+      // Open on the last full year for January, so a new year's first few
+      // postings don't stand in for the whole picture.
+      state.year = focusYear(all.map((p) => p.first_seen));
       $("f-year").value = state.year;
+      if (years[0] && state.year !== years[0]) {
+        // "Same months of each year" would compare only a few January days.
+        state.compare = "full";
+        $("f-compare").value = "full";
+      }
       setMonths();
       fillSelect("f-dept", [...new Set(all.map((p) => p.department))].sort());
       fillSelect("f-cat", [...new Set(all.map((p) => p.category))].sort());

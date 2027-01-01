@@ -14,9 +14,26 @@ window.YYC = (() => {
   const monthName = (m) => new Date(m + "-15").toLocaleDateString("en-CA", { month: "short", year: "numeric" });
   const dayName = (d) => (d ? new Date(d.slice(0, 10) + "T12:00").toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" }) : "–");
 
-  // Each year has its own colour across the site; years without one are grey.
+  // Each year has its own colour across the site. 2024-2026 were picked by
+  // hand; every later year takes the next of three extra colours in turn, so
+  // a new year never shows up grey. No year means grey.
   const YEAR_COLORS = new Set([2024, 2025, 2026]);
-  const yearColor = (y) => (YEAR_COLORS.has(+y) ? `var(--y${+y})` : "var(--y-other)");
+  const yearColor = (y) => {
+    const n = parseInt(y, 10);
+    if (YEAR_COLORS.has(n)) return `var(--y${n})`;
+    if (n > 2026) return `var(--y-next${(n - 2027) % 3})`;
+    return "var(--y-other)";
+  };
+
+  // The year a page should open on, given YYYY-MM-DD dates. Early in January
+  // the new year holds only a few days of data, so until February 1 this is
+  // the year before (the last full year); after that it is the latest year.
+  function focusYear(dates) {
+    const latest = dates.reduce((m, d) => (d > m ? d : m), "");
+    if (!latest) return "";
+    const y = latest.slice(0, 4), prev = String(+y - 1);
+    return latest.slice(5) < "02-01" && dates.some((d) => d.startsWith(prev)) ? prev : y;
+  }
 
   // Labels come from City data, so text always goes in via textContent.
   function el(tag, props = {}, text) {
@@ -303,5 +320,5 @@ window.YYC = (() => {
     window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fn, 150); });
   }
 
-  return { $, money, moneyFull, num, pct, monthName, dayName, yearColor, el, svgEl, hover, hbars, dbars, columns, line, table, fillSelect, onResize };
+  return { $, money, moneyFull, num, pct, monthName, dayName, yearColor, focusYear, el, svgEl, hover, hbars, dbars, columns, line, table, fillSelect, onResize };
 })();

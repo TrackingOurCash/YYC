@@ -61,18 +61,48 @@ def title_key(title: str) -> str:
     return " ".join(w for w in re.sub(r"[^a-z0-9 ]", " ", t).split() if w != "and")
 
 
+# A figure under this is an hourly rate, at or over it a yearly salary.
+HOURLY_CEILING = 500
+# Yearly midpoints outside this range are typos, not City pay; the posting is
+# then priced like one with no pay listed.
+ANNUAL_RANGE = (15_000, 500_000)
+
+
+def pay_range(lo: float, hi: float) -> tuple[float, float, bool] | None:
+    """(low, high, hourly) for a posted pay range, or None if it can't be
+    trusted. Postings sometimes mix units by typo, such as "$138,475 - $173.094"
+    for $173,094 (posting 315816, Jan 2027): the small figure is read as
+    thousands when that lands it near the other figure; otherwise the range
+    is dropped rather than priced as a $126M hourly wage."""
+    if (lo < HOURLY_CEILING) != (hi < HOURLY_CEILING):
+        small, big = min(lo, hi), max(lo, hi)
+        if big / 2 <= small * 1000 <= big * 2:
+            small *= 1000
+        else:
+            return None
+        lo, hi = small, big
+    if lo > hi:
+        lo, hi = hi, lo
+    return lo, hi, hi < HOURLY_CEILING
+
+
 def posted_annual_midpoint(row: dict) -> float | None:
     try:
-        lo, hi = float(row["salary_min"]), float(row["salary_max"])
+        rng = pay_range(float(row["salary_min"]), float(row["salary_max"]))
     except (KeyError, ValueError):
         return None
+    if rng is None:
+        return None
+    lo, hi, hourly = rng
     mid = (lo + hi) / 2
-    if row.get("pay_basis") == "hourly":
+    if hourly:
         try:
             hours = float(row.get("hours_per_week") or STANDARD_WEEKLY_HOURS)
         except ValueError:
             hours = STANDARD_WEEKLY_HOURS
         mid *= hours * 52
+    if not ANNUAL_RANGE[0] <= mid <= ANNUAL_RANGE[1]:
+        return None
     return mid
 
 
@@ -140,6 +170,11 @@ def positions(row: dict) -> tuple[int, int, int]:
 def posting_record(row: dict, pay: PayEstimator) -> dict:
     perm, temp, unknown = positions(row)
     mid, source = pay.annual_midpoint(row)
+    # Show the range as corrected by pay_range, or none if it was dropped.
+    try:
+        rng = pay_range(float(row["salary_min"]), float(row["salary_max"]))
+    except (KeyError, ValueError):
+        rng = None
     return {
         "id": row["job_id"],
         "title": row["title"],
@@ -148,9 +183,9 @@ def posting_record(row: dict, pay: PayEstimator) -> dict:
         "first_seen": row["first_seen"],
         "last_seen": row["last_seen"],
         "closing": row.get("closing_date", ""),
-        "pay_min": float(row["salary_min"]) if row.get("salary_min") else None,
-        "pay_max": float(row["salary_max"]) if row.get("salary_max") else None,
-        "pay_basis": row.get("pay_basis", ""),
+        "pay_min": rng[0] if rng else None,
+        "pay_max": rng[1] if rng else None,
+        "pay_basis": ("hourly" if rng[2] else "annual") if rng else "",
         "union": row.get("union", ""),
         "permanent": perm,
         "temporary": temp,

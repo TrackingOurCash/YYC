@@ -1,7 +1,14 @@
 {
- "read_on": "2027-01-01",
+ "read_on": "2027-01-02",
  "sources": {
   "livewire": [
+   {
+    "title": "LiveWire Calgary Crossword – Year-end mega puzzle – No. 6",
+    "url": "https://livewirecalgary.com/2027/01/01/livewire-calgary-crossword-year-end-mega-puzzle-no-6/",
+    "date": "2027-01-02",
+    "summary": "Here’s the printable version (it’s two pages with the clues, three with the answers).",
+    "image": "https://livewirecalgary.com/wp-content/uploads/2026/03/Rezoning-2026.jpg"
+   },
    {
     "title": "Welcome to the new LiveWire Calgary website",
     "url": "https://livewirecalgary.com/2027/01/01/welcome-new-livewire-calgary-website/",
@@ -29,13 +36,6 @@
     "date": "2026-12-29",
     "summary": "The past year has been filled with heavy story-producing themes, with some of the storylines helping produce content for the entire 12 months – or the bulk of it. One story, from a strictly Calgary perspective, was head…",
     "image": "https://livewirecalgary.com/wp-content/uploads/2026/06/BSFM-June-15-1-1024x683.jpg"
-   },
-   {
-    "title": "LiveWire Calgary Weekly Crossword – No. 5",
-    "url": "https://livewirecalgary.com/2026/12/27/livewire-calgary-weekly-crossword-no-5/",
-    "date": "2026-12-27",
-    "summary": "Welcome back to your weekly LiveWire Calgary crossword — and happy holidays to all! This weekend we’ve got all the stories leading right up to and including Boxing Day, with 28 clues covering the stories that we’ve done…",
-    "image": "https://livewirecalgary.com/wp-content/uploads/2024/11/20241118-Stuck-Bus-AT-0004-Enhanced-NR-copy.jpg"
    }
   ],
   "sprawl": [
